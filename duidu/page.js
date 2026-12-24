@@ -116,12 +116,12 @@
       el(
         "style",
         `
-        button{position:absolute;right:9px;top:5px;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;padding:3px;border:1px solid #d7ebe2;border-radius:14px;background:white;box-shadow:0 3px 14px #002f2026;cursor:pointer;pointer-events:auto;transition:transform .22s ease,opacity .2s;touch-action:manipulation}
+        button{position:absolute;right:9px;top:5px;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;padding:0;border:0;border-radius:23%;background:transparent;appearance:none;cursor:pointer;pointer-events:auto;transition:transform .22s ease,opacity .2s;touch-action:manipulation}
         i{position:absolute;left:100%;top:0;width:12px;height:100%}
         button.fold{transform:translateX(39px);opacity:.68}
         button:hover,button:focus-visible{opacity:1;transform:none}
         button:focus-visible{outline:3px solid #159e74;outline-offset:2px}
-        img{width:36px;height:36px;border-radius:10px;overflow:hidden}
+        img{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 5px #002f2026)}
         span{position:absolute;right:calc(100% + 9px);top:50%;transform:translateY(-50%);background:#103e31;color:white;border-radius:8px;padding:6px 10px;font:13px/1.5 system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .14s}
         button:hover span,button:focus-visible span{opacity:1}
         button[aria-pressed=true]::after{content:"";position:absolute;width:15px;height:15px;right:-3px;bottom:-3px;border-radius:50%;background:#007353;border:2px solid white}
@@ -401,9 +401,9 @@
     el(
       "style",
       `
-      button{background:white;border-radius:8px;width:26px;height:26px;padding:2px;box-shadow:0 1px 6px #12382c35;transition:transform .12s}
-      button:hover,button:focus-visible{background:white;transform:scale(1.09);outline:2px solid #00ad6266}
-      button img{width:22px;height:22px;border-radius:6px;stroke:none}
+      button{appearance:none;background:transparent;border:0;border-radius:23%;width:26px;height:26px;padding:0;box-shadow:none;transition:transform .12s}
+      button:hover,button:focus-visible{background:transparent;transform:scale(1.09)}button:focus-visible{outline:2px solid #007353}
+      button img{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 3px #12382c35)}
       @media print{button{display:none}}
     `,
       box,
@@ -479,7 +479,7 @@
       `
       section{padding:0;overscroll-behavior:contain;border:1px solid #183f3014;box-shadow:0 6px 30px #102e2526,0 1px 4px #102e250a;color:#182a27;text-align:left}
       header{position:sticky;top:0;background:white;z-index:1;padding:6px 9px 6px 15px;gap:4px;border-bottom:1px solid #edf2ef;font-size:12px}
-      header>img{width:17px;height:17px;border-radius:5px;stroke:none;flex:none;margin-right:3px}
+      header>img{width:17px;height:17px;flex:none;margin-right:3px}
       header>span{flex:1;min-width:0;font-weight:500}
       button{width:26px;height:26px;padding:4px;color:#63756e}
       button:hover,button:focus-visible{color:#00664b;background:#e5f5ed}

@@ -1,6 +1,6 @@
 # <img src="duidu/icons/128.png" width="48" alt=""> 韩梅梅 · 网页翻译 | Hanmeimei
 
-Chrome / Edge 扩展 · 0.1.15 · [韩梅梅桌面版](https://github.com/60ke/hanmeimei)
+Chrome / Edge 扩展 · 0.1.16 · [韩梅梅桌面版](https://github.com/60ke/hanmeimei)
 
 段落双语对照、划词翻译、英美发音与生词本。图标沿用桌面版黑白人物头像。为兼容旧版，保留 duidu 目录和原有存储标识。
 

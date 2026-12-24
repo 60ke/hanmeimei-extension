@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "韩梅梅 · 网页翻译",
   "description": "段落对照、划词释义、全文朗读与本地生词本。",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApXbptSacH1N4n1PLLFM8SSGx/KI1/YmxtU8cxKP4fzhKS4OJy4RmOgp1LbHmBrkZVBUmgxm/ITqG6Ht9RSF62+o3I0/HFw43sTqWIPcSkx/aT2/cYO1nYIvIp3malZA2oh6ecooK94eT8ihIqEloda8npsiV7uaLeBdQN029PwbXCEew7bLMp8eZQd7IXsNul0h4pVF6k6ovbv40SvAN2ced1wCI6k+CeBU/Lu/dFnWMImsueaKrETM4ahGg6LkgDHee+GF1ytQyVt9WW3ndCh6eejt2DSG3DmSlGV/Fko4ews/GQd1VpRGU3iLOc1JTRlTpZiQI/nd4KJSwhM5DAQIDAQAB",
   "icons": {
     "16": "icons/16.png",
