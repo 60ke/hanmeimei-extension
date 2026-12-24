@@ -99,6 +99,6 @@ duidu 文件夹为可直接加载的 Manifest V3 源码，无打包步骤。work
 
 扩展统计默认关闭。启用后仅上报固定的产品、界面和操作名，独立保存开关，不随 GitHub 备份恢复。
 
-执行 python3 scripts/package.py 检查代码、图标和词库，输出不带开发 key 的 chrome 包和保留原 ID 的 unpacked 包。直接加载选 unpacked，需本机助手可下载 Release 对应的完整源码。请勿将 chrome 包用于覆盖本地开发版。
+执行 python3 scripts/package.py 检查代码、图标和词库，输出不带开发 key 的 chrome 包和保留原 ID 的 unpacked 包。直接加载选 unpacked，商店版用户请下载[当前主分支源码](https://github.com/60ke/hanmeimei-extension/archive/refs/heads/main.zip)安装本机助手，0.1.17 标签内的助手仅支持开发版。请勿将 chrome 包用于覆盖本地开发版。
 
 推送与 manifest 版本一致的 v* 标签后，Actions 建立 GitHub Release 并上传两个 ZIP。首次商店条目由开发者后台建立。拿到正式 ID 后按审核说明更新助手与统计来源白名单。为 GitHub Actions 设置仓库变量 CWS_ITEM、CWS_PUBLISHER 和 chrome-web-store 环境的 CWS_CLIENT_ID、CWS_CLIENT_SECRET、CWS_REFRESH_TOKEN 密钥。完成首次商店资料和审核后将仓库变量 CWS_ENABLED 设为 true，后续版本标签将自动上传并提交审核，审核通过后自动发布。请勿把 OAuth 密钥写入代码或日志。
