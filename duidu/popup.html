@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><title>韩梅梅</title
+  ><link rel="stylesheet" href="ui.css" />
+  <body class="pop">
+    <header>
+      <div class="brand"><img src="icons/48.png" alt="" />韩梅梅</div>
+      <nav>
+        <button class="icon" id="book" title="生词本" data-icon="book"></button
+        ><button
+          class="icon"
+          id="settings"
+          title="设置"
+          data-icon="gear"
+        ></button>
+      </nav>
+    </header>
+    <div class="row">
+      自动检测<span>→</span
+      ><select id="target" aria-label="目标语言">
+        <option value="zh-CN">简体中文</option>
+        <option value="en">英语</option>
+      </select>
+    </div>
+    <label>翻译服务<select id="service"></select></label>
+    <button id="accountLink" hidden>ChatGPT 登录与授权 ↗</button>
+    <button class="primary" id="translate">翻译网页</button>
+    <div class="actions">
+      <button id="read" data-icon="sound">朗读全文</button
+      ><select id="readMode" aria-label="朗读内容">
+        <option value="translated">译文</option>
+        <option value="source">原文</option>
+        <option value="both">双语交替</option>
+      </select>
+    </div>
+    <div class="actions" id="controls" hidden>
+      <button id="pause">暂停</button><button id="stop">停止</button>
+    </div>
+    <output id="msg"></output>
+    <script src="shared.js"></script>
+    <script src="ui.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

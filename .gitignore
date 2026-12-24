@@ -1,0 +1,8 @@
+node_modules/
+.edge-tts/
+*.gguf
+.env*
+*.pem
+run.sh
+run.cmd
+*.zip

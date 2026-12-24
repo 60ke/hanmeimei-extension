@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <clipPath id="tile"><rect x="4" y="4" width="504" height="504" rx="115"/></clipPath>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="#fff"/>
+    <image xlink:href="portrait.png" x="12" y="22" width="488" height="488"/>
+  </g>
+  <rect x="5" y="5" width="502" height="502" rx="114" stroke="#111" stroke-opacity=".18" stroke-width="8" fill="none"/>
+</svg>

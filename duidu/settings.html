@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>韩梅梅 · 设置与生词本</title
+  ><link rel="stylesheet" href="ui.css" />
+  <body>
+    <main>
+      <header>
+        <div class="brand"><img src="icons/48.png" alt="" />韩梅梅</div>
+        <nav>
+          <button id="book" class="icon" data-icon="book">生词本</button
+          ><button id="settings" class="icon" data-icon="gear">设置</button>
+        </nav>
+      </header>
+      <div id="prefs">
+        <section>
+          <h2>阅读</h2>
+          <div class="row">
+            <span>翻译网页 / 恢复原文</span
+            ><button id="shortcut" title="在浏览器中修改快捷键">快捷键</button>
+          </div>
+          <label>网页悬浮翻译按钮<input type="checkbox" id="floating" /></label>
+          <small>闲置时自动收至右侧边缘，点击切换双语和原文。</small>
+          <details id="siteBox" hidden>
+            <summary>已禁用悬浮按钮的网站 <span id="siteCount"></span></summary>
+            <div id="siteList"></div>
+          </details>
+          <label>划词自动弹出<input type="checkbox" id="auto" /></label
+          ><small>关闭后，选中文字只显示韩梅梅图标，点击才翻译。</small>
+        </section>
+        <section>
+          <h2>朗读</h2>
+          <label
+            >全文与短语语音<select id="voice">
+              <option value="edge">优先 Edge 在线语音</option>
+              <option value="system">浏览器默认语音</option>
+            </select></label
+          >
+          <label
+            >朗读内容<select id="read">
+              <option value="translated">译文</option>
+              <option value="source">原文</option>
+              <option value="both">双语交替</option>
+            </select></label
+          >
+          <label>英语音色<select id="enVoice"></select></label
+          ><label>中文音色<select id="zhVoice"></select></label>
+          <label
+            >语速 <span id="speed"></span
+            ><input type="range" min=".5" max="2" step=".1" id="rate"
+          /></label>
+          <small
+            >划词和生词本的英美发音使用 Edge TTS（美式 Jenny、英式
+            Sonia）。点击时仅将单词发送给微软。上方音色选项用于普通朗读。</small
+          >
+        </section>
+        <section>
+          <h2>翻译服务</h2>
+          <label>服务商<select id="service"></select></label>
+          <div id="auth" hidden>
+            <button id="login">使用 ChatGPT 登录 ↗</button
+            ><small id="account" role="status"></small
+            ><button id="cancelAuth" hidden>取消授权</button>
+            <div id="helperGuide" hidden>
+              在随附的 chatgpt-helper 目录中打开终端，依次运行
+              <pre>
+npm ci --ignore-scripts
+node install.mjs</pre>
+              需要 Node.js 22 或更新版本。安装完成后再次点击登录。
+            </div>
+            <button id="logout" hidden>退出授权</button>
+          </div>
+          <label
+            >API 地址<input id="url" type="url" autocomplete="off"
+          /></label>
+          <label
+            >API Key<input id="key" type="password" autocomplete="off"
+          /></label>
+          <label
+            >Azure 区域<input id="region" placeholder="如 eastasia"
+          /></label>
+          <label>模型<input id="model" placeholder="填写模型名称" /></label>
+          <small id="tip"></small>
+        </section>
+        <section>
+          <details id="configBackup">
+            <summary>GitHub 设置备份</summary>
+            <div id="configSlot"></div>
+          </details>
+        </section>
+        <small
+          >设置更改自动保存到本机。使用在线翻译时，文字会发送给所选服务。英文音标在本机查询。生词和设置仅在确认备份后上传
+          GitHub，密钥留在本机。</small
+        >
+        <footer>
+          <div class="actions">
+            <button id="test" class="primary">测试连接</button>
+          </div>
+          <div class="task-status">
+            <output id="msg" role="status"></output>
+            <button id="cancelTest" hidden>取消</button
+            ><button id="clearTest" hidden>清除</button>
+          </div>
+        </footer>
+      </div>
+      <section id="words" hidden>
+        <h2>生词本　<span id="count"></span></h2>
+        <div class="book-tools">
+          <button id="csv">导出 CSV</button><button id="json">导出 JSON</button
+          ><button id="git" aria-expanded="false">GitHub 备份</button>
+        </div>
+        <div id="bookSlot">
+          <div id="backup" hidden>
+            <div class="row">
+              <strong id="ghUser">GitHub</strong
+              ><button id="ghConnect">连接 GitHub</button>
+            </div>
+            <small
+              >仅在确认后备份单词、音标和释义到自己的私有仓库
+              duidu-vocabulary，不上传密钥或设置。</small
+            >
+            <div class="actions">
+              <button id="pushWords" disabled>立即备份</button
+              ><button id="pullWords" disabled>合并恢复</button>
+            </div>
+            <small id="configHint"
+              >同步已保存的阅读、朗读、翻译服务、模型名和禁用网站列表。密钥、接口地址和账号留在本机。</small
+            >
+            <div class="actions" id="configActions">
+              <button id="pushConfig" disabled>备份设置</button
+              ><button id="pullConfig" disabled>恢复设置</button>
+            </div>
+            <output id="ghMsg" role="status"></output>
+          </div>
+        </div>
+        <output id="bookMsg" role="status"></output>
+        <input id="search" placeholder="搜索单词或释义" type="search" />
+        <div id="list"></div>
+        <small id="empty">点击划词卡片上的书签，收藏第一个单词。</small>
+      </section>
+    </main>
+    <script src="shared.js"></script>
+    <script src="ui.js"></script>
+    <script src="settings.js"></script>
+    <script src="book.js"></script>
+  </body>
+</html>
