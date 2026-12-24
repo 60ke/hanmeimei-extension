@@ -160,3 +160,63 @@ function initPickers() {
     };
   }
 }
+
+// Only extension UI events. Never read form values, URLs or selected text.
+(() => {
+  const usage = document.getElementById("usage");
+  if (usage) {
+    usage.disabled = true;
+    chrome.storage.local.get("usageConsent").then(({ usageConsent }) => {
+      usage.checked = usageConsent === true;
+      usage.disabled = false;
+    });
+    usage.onchange = async () => {
+      usage.disabled = true;
+      try {
+        await chrome.storage.local.set({ usageConsent: usage.checked });
+      } catch {
+        usage.checked = !usage.checked;
+        alert("未能保存统计偏好，请重试。");
+      } finally {
+        usage.disabled = false;
+      }
+    };
+    chrome.storage.onChanged.addListener((c) => {
+      if (c.usageConsent) usage.checked = c.usageConsent.newValue === true;
+    });
+  }
+  const send = (action) =>
+    chrome.runtime.sendMessage({ type: "metric", action }).catch(() => {});
+  send("view");
+  document.addEventListener(
+    "click",
+    (e) => {
+      const b = e.target.closest("button");
+      if (!b || !e.isTrusted) return;
+      if (b.id && !b.id.endsWith("-trigger")) send(b.id);
+      else if (b.closest("#list"))
+        send(b.title.includes("移出") ? "remove" : "play");
+      else if (b.closest("#siteList")) send("restore");
+    },
+    true,
+  );
+  document.addEventListener("change", (e) => {
+    const id = e.target.id;
+    if (
+      [
+        "auto",
+        "floating",
+        "voice",
+        "read",
+        "rate",
+        "service",
+        "target",
+        "readMode",
+        "enVoice",
+        "zhVoice",
+        "search",
+      ].includes(id)
+    )
+      send(id);
+  });
+})();

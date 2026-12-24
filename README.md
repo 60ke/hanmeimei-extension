@@ -1,6 +1,6 @@
 # <img src="duidu/icons/128.png" width="48" alt=""> 韩梅梅 · 网页翻译 | Hanmeimei
 
-Chrome / Edge 扩展 · 0.1.16 · [韩梅梅桌面版](https://github.com/60ke/hanmeimei)
+Chrome / Edge 扩展 · 0.1.17 · [韩梅梅桌面版](https://github.com/60ke/hanmeimei)
 
 段落双语对照、划词翻译、英美发音与生词本。图标沿用桌面版黑白人物头像。为兼容旧版，保留 duidu 目录和原有存储标识。
 
@@ -92,3 +92,13 @@ duidu 文件夹为可直接加载的 Manifest V3 源码，无打包步骤。work
 - 可选助手的 devkit.mjs 由 [OpenAI 官方 DevKit](https://github.com/openai/sign-in-with-chatgpt-devkit/tree/0a36fefeb913055c8c7a1a29b63d82b96b2e841a) 的 packages/local/src/index.ts 经 esbuild 打包，保留外部依赖。许可及第三方声明在 chatgpt-helper 目录。该组件有非商业使用限制。
 
 - 英式音标采用 ipa-dict 的 en_UK 数据，源自 @leoboiko 的 ipacards。详见 UK-IPA-NOTICE.txt 和 UK-IPA-GPL-3.txt。
+
+## 发布与隐私
+
+[隐私说明](https://60ke.github.io/apps/privacy.html) · [商店文案](store/listing.md) · [审核说明](store/review.md)
+
+扩展统计默认关闭。启用后仅上报固定的产品、界面和操作名，独立保存开关，不随 GitHub 备份恢复。
+
+执行 python3 scripts/package.py 检查代码、图标和词库，输出不带开发 key 的 chrome 包和保留原 ID 的 unpacked 包。直接加载选 unpacked，需本机助手可下载 Release 对应的完整源码。请勿将 chrome 包用于覆盖本地开发版。
+
+推送与 manifest 版本一致的 v* 标签后，Actions 建立 GitHub Release 并上传两个 ZIP。首次商店条目由开发者后台建立。拿到正式 ID 后按审核说明更新助手与统计来源白名单。为 GitHub Actions 设置仓库变量 CWS_ITEM、CWS_PUBLISHER 和 chrome-web-store 环境的 CWS_CLIENT_ID、CWS_CLIENT_SECRET、CWS_REFRESH_TOKEN 密钥。完成首次商店资料和审核后将仓库变量 CWS_ENABLED 设为 true，后续版本标签将自动上传并提交审核，审核通过后自动发布。请勿把 OAuth 密钥写入代码或日志。

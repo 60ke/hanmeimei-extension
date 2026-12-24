@@ -2,7 +2,9 @@ importScripts("shared.js");
 chrome.storage.local.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" });
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   if (reason === "update") {
-    upgradeBook().catch(() => console.warn("韩梅梅将在打开生词本时重试音标补齐"));
+    upgradeBook().catch(() =>
+      console.warn("韩梅梅将在打开生词本时重试音标补齐"),
+    );
     const { prefs: old, msDefaultApplied } = await chrome.storage.local.get([
       "prefs",
       "msDefaultApplied",
@@ -512,6 +514,28 @@ function upgradeBook() {
     }));
 }
 async function handle(m, s) {
+  if (m.type === "metric") {
+    const surface =
+      s.url === chrome.runtime.getURL("popup.html")
+        ? "popup"
+        : s.url?.startsWith(chrome.runtime.getURL("settings.html"))
+          ? "settings"
+          : "page";
+    if (
+      !/^[a-zA-Z]{1,24}$/.test(m.action) ||
+      (await chrome.storage.local.get("usageConsent")).usageConsent !== true
+    )
+      return;
+    await fetch("https://sixtyke-apps-stats.i505125461.workers.dev/event", {
+      method: "POST",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      redirect: "error",
+      body: [surface, "hanmeimei", m.action, ""].join("|"),
+      signal: AbortSignal.timeout(4000),
+    }).catch(() => {});
+    return;
+  }
   if (
     m.type === "notebook" &&
     s.tab?.id &&

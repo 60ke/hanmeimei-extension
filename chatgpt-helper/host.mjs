@@ -1,8 +1,8 @@
 import { createChatGPT } from "./devkit.mjs";
 import { Entry } from "@napi-rs/keyring";
 import { randomBytes, createCipheriv, createDecipheriv } from "node:crypto";
-const origin = "chrome-extension://mamepoieahdjklmffpofhdlccifmdcmj/";
-if (process.argv[2] !== origin) process.exit(1);
+import { origins } from "./origins.mjs";
+if (!origins.includes(process.argv[2])) process.exit(1);
 process.umask(0o077);
 function key(create = false) {
   const entry = new Entry("local.duidu.chat", "duidu-v1");

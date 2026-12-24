@@ -1,3 +1,4 @@
+import { origins } from "./origins.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -28,7 +29,7 @@ const manifest = {
   description: "Hanmeimei ChatGPT account helper",
   type: "stdio",
   path: host,
-  allowed_origins: ["chrome-extension://mamepoieahdjklmffpofhdlccifmdcmj/"],
+  allowed_origins: origins,
 };
 const roots = win
   ? [base]

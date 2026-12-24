@@ -81,6 +81,9 @@
     hideTimer,
     hiddenOnce = false,
     localProgress = "";
+  function metric(action) {
+    ask("metric", { action }).catch(() => {});
+  }
   function brandIcon() {
     const icon = document.createElement("img");
     icon.src = chrome.runtime.getURL("icons/128.png");
@@ -163,6 +166,7 @@
         if (!e.isTrusted) return;
         e.stopPropagation();
         show();
+        metric("dock");
         if (preview()) forward("toggle");
         else toggle();
         fold(1600);
@@ -203,6 +207,7 @@
         const option = el("button", label, menu);
         option.type = "button";
         option.onclick = async (e) => {
+          metric("hide");
           if (!e.isTrusted) return;
           e.stopPropagation();
           closeMenu();
@@ -225,6 +230,7 @@
       dismiss.onpointerleave = () => fold();
       dismiss.onblur = () => fold();
       dismiss.onclick = (e) => {
+        metric("dismiss");
         e.stopPropagation();
         if (!menu.hidden) {
           closeMenu();
@@ -371,7 +377,20 @@
     p.setAttribute("d", d);
     svg.append(p);
     b.append(svg);
-    b.onclick = fn;
+    b.onclick = (e) => {
+      metric(
+        title.includes("复制")
+          ? "copy"
+          : title.includes("生词")
+            ? "favorite"
+            : title === "关闭"
+              ? "close"
+              : title.includes("发音")
+                ? "pronounce"
+                : "play",
+      );
+      return fn(e);
+    };
     return b;
   }
   const sound = "M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18";
@@ -440,6 +459,7 @@
         ),
       ) + "px";
     button.onmousedown = (e) => e.preventDefault();
+    button.addEventListener("click", () => metric("select"));
     button.onclick = (e) => {
       e.stopPropagation();
       if (e.isTrusted && card === host)
@@ -503,6 +523,7 @@
     `,
       box,
     );
+    metric("lookup");
     const head = el("header", "", box);
     head.append(brandIcon());
     el("span", lang(text) === "en" ? "翻译为中文" : "翻译为英语", head);
@@ -1002,6 +1023,7 @@
     speech.play(parts, cfg, accent, button);
   }
   function toggle() {
+    metric(active ? "restore" : "translate");
     if (!live()) {
       notice("韩梅梅已更新，请刷新此页后重试。");
       return;
