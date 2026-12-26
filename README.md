@@ -111,4 +111,14 @@ duidu 文件夹为可直接加载的 Manifest V3 源码，无打包步骤。work
 
 执行 python3 scripts/package.py 检查代码、图标和词库，输出不带开发 key 的 chrome 包和保留原 ID 的 unpacked 包。直接加载选 unpacked，商店版用户请下载[当前主分支源码](https://github.com/60ke/hanmeimei-extension/archive/refs/heads/main.zip)安装本机助手，0.1.17 标签内的助手仅支持开发版。请勿将 chrome 包用于覆盖本地开发版。
 
-推送与 manifest 版本一致的 v* 标签后，Actions 建立 GitHub Release 并上传两个 ZIP。首次商店条目由开发者后台建立。拿到正式 ID 后按审核说明更新助手与统计来源白名单。为 GitHub Actions 设置仓库变量 CWS_ITEM、CWS_PUBLISHER 和 chrome-web-store 环境的 CWS_CLIENT_ID、CWS_CLIENT_SECRET、CWS_REFRESH_TOKEN 密钥。完成首次商店资料和审核后将仓库变量 CWS_ENABLED 设为 true，后续版本标签将自动上传并提交审核，审核通过后自动发布。请勿把 OAuth 密钥写入代码或日志。
+### GitHub 自动发布
+
+1. 发布新版时，更新 `duidu/manifest.json` 中的 `version`，并同步 README 顶部的版本号。
+2. 推送到 `main` 后，Actions 运行版本测试和打包检查。若版本号高于所有已发布的正式版本，工作流会在通过检查的提交上创建对应的版本标签，并将两个 ZIP 上传至 [GitHub Releases](https://github.com/60ke/hanmeimei-extension/releases/latest)。
+3. 同版本或更低版本的主分支提交只检查和打包，不重复发布。普通分支、PR 和手动运行检查工作流也不会发布。
+
+仍可手动推送与 manifest 版本一致的 `v` 标签。已有标签不会被移动。若打标签后发布中断，可重跑原工作流，或在 Actions 中选择「Publish an existing version tag to GitHub」补发该标签。
+
+### Chrome 商店审核
+
+首次商店条目由开发者后台建立。拿到正式 ID 后按审核说明更新助手与统计来源白名单。为 GitHub Actions 设置仓库变量 CWS_ITEM、CWS_PUBLISHER 和 chrome-web-store 环境的 CWS_CLIENT_ID、CWS_CLIENT_SECRET、CWS_REFRESH_TOKEN 密钥。完成首次商店资料和审核后将仓库变量 CWS_ENABLED 设为 true，后续由检查工作流新发布的版本将自动上传并提交审核，审核通过后自动发布。请勿把 OAuth 密钥写入代码或日志。
