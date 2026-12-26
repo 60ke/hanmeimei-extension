@@ -1,3 +1,20 @@
+// Localize the static extension templates before creating custom pickers.
+// Never substitute strings in web pages, translations, or user-entered text.
+document.documentElement.lang = hmmText("uiLanguage");
+const localized = (s) => s.replace(/__MSG_(\w+)__/g, (_, key) => hmmText(key));
+const nodes = document.createTreeWalker(document, NodeFilter.SHOW_TEXT);
+while (nodes.nextNode()) {
+  const node = nodes.currentNode;
+  if (node.data.includes("__MSG_")) node.data = localized(node.data);
+}
+for (const node of document.querySelectorAll(
+  "[title],[aria-label],[placeholder]",
+)) {
+  for (const name of ["title", "aria-label", "placeholder"]) {
+    if (node.hasAttribute(name))
+      node.setAttribute(name, localized(node.getAttribute(name)));
+  }
+}
 const $ = (id) => document.getElementById(id);
 const paths = {
   book: "M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21",
@@ -52,9 +69,12 @@ function initPickers() {
     if (popup) parent.after(menu);
     else document.body.append(menu);
     function sync() {
-      const value = field.selectedOptions[0]?.text || "请选择";
+      const value = field.selectedOptions[0]?.text || hmmText("select");
       trigger.firstChild.textContent = value;
-      trigger.setAttribute("aria-label", label + "，" + value);
+      trigger.setAttribute(
+        "aria-label",
+        label + (document.documentElement.lang === "en" ? ", " : "，") + value,
+      );
       trigger.title = value;
     }
     field.addEventListener("change", sync);
@@ -176,7 +196,7 @@ function initPickers() {
         await chrome.storage.local.set({ usageConsent: usage.checked });
       } catch {
         usage.checked = !usage.checked;
-        alert("未能保存统计偏好，请重试。");
+        alert(hmmText("couldNotSaveUsagePreferencesTry"));
       } finally {
         usage.disabled = false;
       }
@@ -195,7 +215,7 @@ function initPickers() {
       if (!b || !e.isTrusted) return;
       if (b.id && !b.id.endsWith("-trigger")) send(b.id);
       else if (b.closest("#list"))
-        send(b.title.includes("移出") ? "remove" : "play");
+        send(b.title.includes(hmmText("remove")) ? "remove" : "play");
       else if (b.closest("#siteList")) send("restore");
     },
     true,

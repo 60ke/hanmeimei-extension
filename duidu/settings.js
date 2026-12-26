@@ -1,14 +1,15 @@
 // Send each edit before the page can close. The worker orders and merges writes.
 function persist(key, value, profile) {
   ask("setPreference", { key, value, profile }).catch(() => {
-    statusMsg("自动保存失败，请重新修改此项。", true);
+    statusMsg(hmmText("couldNotSaveTryChangingThis"), true);
   });
 }
 async function shortcut() {
   const command = (await chrome.commands.getAll()).find(
     (c) => c.name === "toggle-page",
   );
-  $("shortcut").textContent = (command?.shortcut || "未分配") + "  ·  修改";
+  $("shortcut").textContent =
+    (command?.shortcut || hmmText("unassigned")) + " " + hmmText("edit");
 }
 $("shortcut").onclick = () =>
   chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
@@ -20,7 +21,7 @@ function voices() {
   for (const l of ["en", "zh"]) {
     const select = $(l + "Voice"),
       choice = select.value || cfg[l + "Voice"];
-    select.replaceChildren(new Option("自动选择", ""));
+    select.replaceChildren(new Option(hmmText("automatic"), ""));
     for (const v of (globalThis.speechSynthesis?.getVoices() || []).filter(
       (v) => v.lang.startsWith(l),
     ))
@@ -42,30 +43,28 @@ function profile() {
     }[id].includes(k);
     input.value = cfg.profiles[k]?.[id] || "";
   }
-  $("model").placeholder = k === "chatgpt" ? "留空自动选择" : "填写模型名称";
+  $("model").placeholder =
+    k === "chatgpt"
+      ? hmmText("leaveBlankForAutomaticSelection")
+      : hmmText("enterTheModelName");
   $("tip").textContent = {
-    hyoffline:
-      "免登录、免密钥。使用本机助手运行 Hy-MT2 1.8B，首次准备需从 Hugging Face 下载约 1.13 GB，之后可离线使用。",
-    hymt: "需要本机运行 Hy-MT2 的 OpenAI 兼容服务。填写本机地址和实际模型名，不需要云端密钥。",
-    tencent:
-      "使用腾讯云 TokenHub 的 API Key 和已开通的模型名称。费用取决于腾讯云账户，非免密服务。",
-    google: "免密使用，网络或服务限流可能影响翻译。",
-    chrome:
-      "在桌面版 Chrome 中本地翻译。首次使用请准备中英语言包，需要联网下载。网页文本不会转发给在线翻译服务。",
-    memory:
-      "免密使用，每天 5,000 字符。适合单词和短文，文字将发送至 MyMemory。",
-    microsoft:
-      "默认免密使用。优先尝试 Edge 内置翻译，再尝试微软在线服务。也可填写 Azure Translator 密钥。",
-    chatgpt: "登录使用官方授权页，调用模型会消耗账号额度。",
-    openai: "填写以 /v1 结尾的基础地址，或完整的 /chat/completions 地址。",
-    claude: "填写以 /v1 结尾的基础地址，或完整的 /messages 地址。",
+    hyoffline: hmmText("noLoginOrKeyNeededThe"),
+    hymt: hmmText("runAnOpenaiCompatibleHyMt2"),
+    tencent: hmmText("enterATencentCloudTokenhubApi"),
+    google: hmmText("noKeyNeededNetworkConditionsAnd"),
+    chrome: hmmText("translateLocallyInDesktopChromeDownload"),
+    memory: hmmText("noKeyNeededUpTo5"),
+    microsoft: hmmText("noKeyRequiredByDefaultTries"),
+    chatgpt: hmmText("signInOnTheOfficialAuthorization"),
+    openai: hmmText("enterABaseUrlEndingIn"),
+    claude: hmmText("enterABaseUrlEndingInLabel"),
   }[k];
   $("test").textContent =
     k === "chrome"
-      ? "准备语言包"
+      ? hmmText("prepareLanguagePacks")
       : k === "hyoffline"
-        ? "准备并测试模型"
-        : "测试连接";
+        ? hmmText("setUpAndTestModel")
+        : hmmText("testConnection");
   if (k === "chatgpt") account("status");
 }
 let authEpoch = 0;
@@ -75,30 +74,34 @@ async function account(action) {
   $("helperGuide").hidden = true;
   $("account").className = "";
   $("login").textContent =
-    action === "login" ? "正在连接 ChatGPT…" : "使用 ChatGPT 登录 ↗";
+    action === "login"
+      ? hmmText("connectingToChatgpt")
+      : hmmText("signInWithChatgptLabel");
   $("login").disabled = true;
   $("account").textContent =
-    action === "login" ? "请在浏览器中完成授权…" : "正在读取授权状态…";
+    action === "login"
+      ? hmmText("completeSignInInYourBrowser")
+      : hmmText("checkingAuthorization");
   try {
     const a = await ask("native", { action });
     if (id !== authEpoch) return;
     $("account").textContent = a.sharing
-      ? "已登录，模型调用已授权"
+      ? hmmText("signedInWithModelAccess")
       : a.status === "connected"
-        ? "已登录，请授权使用模型"
-        : "未登录";
+        ? hmmText("signedInAuthorizeModelAccess")
+        : hmmText("signedOut");
     $("login").hidden = a.sharing;
     $("logout").hidden = a.status !== "connected";
   } catch (e) {
     if (id !== authEpoch) return;
     $("account").textContent = e.message;
     $("account").className = "auth-error";
-    $("helperGuide").hidden = !/助手/.test(e.message);
+    $("helperGuide").hidden = !/助手|helper/i.test(e.message);
     $("login").hidden = false;
   } finally {
     if (id === authEpoch) {
       $("login").disabled = false;
-      $("login").textContent = "使用 ChatGPT 登录 ↗";
+      $("login").textContent = hmmText("signInWithChatgptLabel");
       $("cancelAuth").hidden = true;
     }
   }
@@ -146,21 +149,24 @@ async function words() {
       const accents = document.createElement("div");
       accents.className = "book-accents";
       for (const [label, value, accent] of [
-        ["美", us, "en-US"],
-        ["英", gb, "en-GB"],
+        [hmmText("us"), us, "en-US"],
+        [hmmText("uk"), gb, "en-GB"],
       ]) {
         const group = document.createElement("span"),
           badge = document.createElement("small");
         badge.textContent = label;
-        group.append(badge, document.createTextNode(value || "暂无音标"));
-        button(group, "sound", label + "式发音", (e) =>
+        group.append(
+          badge,
+          document.createTextNode(value || hmmText("noIpaAvailable")),
+        );
+        button(group, "sound", label + hmmText("pronunciationLabel"), (e) =>
           play(accent, e.currentTarget),
         );
         accents.append(group);
       }
       row.append(accents);
-    } else button(top, "sound", "朗读", () => play());
-    button(top, "mark", "移出生词本", () =>
+    } else button(top, "sound", hmmText("speech"), () => play());
+    button(top, "mark", hmmText("removeFromVocabulary"), () =>
       ask("saveWord", { word: w, add: false }),
     );
     const desc = document.createElement("div");
@@ -170,8 +176,8 @@ async function words() {
   }
   $("empty").hidden = !!list.children.length;
   $("empty").textContent = items.length
-    ? "没有匹配的词条"
-    : "点击划词卡片上的书签，收藏第一个单词。";
+    ? hmmText("noMatchingWords")
+    : hmmText("useTheBookmarkOnASelection");
 }
 function route() {
   const book = location.hash === "#book";
@@ -189,7 +195,9 @@ function route() {
   if (book) {
     words();
     ask("upgradeBook").catch(() => {
-      $("bookMsg").textContent = "音标补齐失败，请重新打开生词本重试。";
+      $("bookMsg").textContent = hmmText(
+        "couldNotUpdatePhoneticsReopenVocabulary",
+      );
     });
   }
 }
@@ -208,7 +216,7 @@ async function sites() {
       restore = document.createElement("button");
     row.className = "row";
     text.textContent = host;
-    restore.textContent = "恢复";
+    restore.textContent = hmmText("restore");
     restore.onclick = () => ask("restoreSite", { host });
     row.append(text, restore);
     $("siteList").append(row);
@@ -231,7 +239,8 @@ chrome.storage.onChanged.addListener((c) => {
   if (c.words) words();
 });
 window.addEventListener("duidu-speech-error", (e) => {
-  $("bookMsg").textContent = e.detail?.edge || "朗读失败，请检查系统语音。";
+  $("bookMsg").textContent =
+    e.detail?.edge || hmmText("playbackFailedCheckYourSystemVoicesLabel");
 });
 (async () => {
   cfg = await ask("prefs");
@@ -283,13 +292,13 @@ window.addEventListener("duidu-speech-error", (e) => {
         "abort",
         () => {
           port.disconnect();
-          reject(Error("已取消"));
+          reject(Error(hmmText("canceled")));
         },
         { once: true },
       );
       port.onMessage.addListener((r) => {
         if (r.progress !== undefined) {
-          statusMsg("正在下载腾讯 Hy 模型 · " + r.progress + "%");
+          statusMsg(hmmText("downloadingTencentHy") + " " + r.progress + "%");
           return;
         }
         if (r.error) reject(Error(r.error));
@@ -298,7 +307,7 @@ window.addEventListener("duidu-speech-error", (e) => {
       });
       port.onDisconnect.addListener(() => {
         void chrome.runtime.lastError;
-        reject(Error("请安装或更新韩梅梅本机助手。"));
+        reject(Error(hmmText("installOrUpdateTheHanmeimeiNative")));
       });
       port.postMessage({ action: "hyPrepare" });
     });
@@ -311,7 +320,7 @@ window.addEventListener("duidu-speech-error", (e) => {
     cancelLocal();
     $("test").disabled = false;
     $("cancelTest").hidden = true;
-    statusMsg(announce ? "已取消准备" : "");
+    statusMsg(announce ? hmmText("setupCanceled") : "");
   }
   $("cancelTest").onclick = () => cancelPreparation();
   $("clearTest").onclick = () => {
@@ -326,18 +335,21 @@ window.addEventListener("duidu-speech-error", (e) => {
     preparation = controller;
     $("test").disabled = true;
     $("cancelTest").hidden = !controller;
-    statusMsg(local ? "正在准备 Chrome 语言包…" : "正在测试…");
+    statusMsg(
+      local ? hmmText("preparingChromeLanguagePacks") : hmmText("testing"),
+    );
     let msg,
       problem = false;
     try {
       if (hy) {
-        statusMsg("正在检查腾讯 Hy 模型…");
+        statusMsg(hmmText("checkingTencentHy"));
         await prepareHy(controller.signal);
         if (controller.signal.aborted) return;
         $("cancelTest").hidden = true;
-        statusMsg("模型已就绪，正在测试翻译…");
+        statusMsg(hmmText("modelReadyTestingTranslation"));
         msg =
-          "腾讯 Hy 离线 · Hello → " +
+          hmmText("tencentHyOfflineHello") +
+          " " +
           (await ask("test", { cfg: testCfg, text: "Hello" }));
       } else if (local) {
         const result = await chromeLocal(
@@ -349,12 +361,12 @@ window.addEventListener("duidu-speech-error", (e) => {
           },
           controller.signal,
         );
-        msg = "本地翻译已就绪 · Hello → " + result;
+        msg = hmmText("localTranslationReadyHello") + " " + result;
       } else {
         const result =
           (await localMicrosoft("Hello", testCfg, false)) ||
           (await ask("test", { cfg: testCfg, text: "Hello" }));
-        msg = "连接成功 · " + result;
+        msg = hmmText("connected") + " " + result;
       }
     } catch (e) {
       msg = e.message;

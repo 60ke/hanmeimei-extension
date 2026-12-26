@@ -1,8 +1,16 @@
 # <img src="duidu/icons/128.png" width="48" alt=""> 韩梅梅 · 网页翻译 | Hanmeimei
 
-Chrome / Edge 扩展 · 0.1.18 · [韩梅梅桌面版](https://github.com/60ke/hanmeimei)
+Chrome / Edge 扩展 · 0.1.19 · [韩梅梅桌面版](https://github.com/60ke/hanmeimei)
 
 段落双语对照、划词翻译、英美发音与生词本。图标沿用桌面版黑白人物头像。为兼容旧版，保留 duidu 目录和原有存储标识。
+
+界面跟随浏览器语言自动显示简体中文或英文，翻译目标语言可单独选择。
+
+| 界面 / Interface | 简体中文 | English |
+| --- | --- | --- |
+| 划词 / Selection | [截图](store/zh-CN/02-word.png) | [Screenshot](store/en/02-word.png) |
+| 设置 / Settings | [截图](store/zh-CN/03-settings.png) | [Screenshot](store/en/03-settings.png) |
+| 生词本 / Vocabulary | [截图](store/zh-CN/04-book.png) | [Screenshot](store/en/04-book.png) |
 
 ## 从旧版更新
 

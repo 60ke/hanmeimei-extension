@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "韩梅梅 · 网页翻译 | Hanmeimei",
-  "description": "中英双语对照阅读、划词翻译、英美音标与朗读、本地生词本。支持 Chrome 本地翻译及多种在线服务。",
-  "version": "0.1.18",
+  "name": "__MSG_extensionName__",
+  "description": "__MSG_extensionDescription__",
+  "version": "0.1.19",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApXbptSacH1N4n1PLLFM8SSGx/KI1/YmxtU8cxKP4fzhKS4OJy4RmOgp1LbHmBrkZVBUmgxm/ITqG6Ht9RSF62+o3I0/HFw43sTqWIPcSkx/aT2/cYO1nYIvIp3malZA2oh6ecooK94eT8ihIqEloda8npsiV7uaLeBdQN029PwbXCEew7bLMp8eZQd7IXsNul0h4pVF6k6ovbv40SvAN2ced1wCI6k+CeBU/Lu/dFnWMImsueaKrETM4ahGg6LkgDHee+GF1ytQyVt9WW3ndCh6eejt2DSG3DmSlGV/Fko4ews/GQd1VpRGU3iLOc1JTRlTpZiQI/nd4KJSwhM5DAQIDAQAB",
   "icons": {
     "16": "icons/16.png",
@@ -20,7 +20,7 @@
       "128": "icons/128.png",
       "512": "icons/512.png"
     },
-    "default_title": "韩梅梅 · 网页翻译"
+    "default_title": "__MSG_toolbarTitle__"
   },
   "options_page": "settings.html",
   "permissions": [
@@ -65,10 +65,10 @@
         "default": "Alt+Q",
         "mac": "Alt+Q"
       },
-      "description": "翻译网页 / 恢复原文"
+      "description": "__MSG_translatePageShowOriginal__"
     }
   },
-  "short_name": "韩梅梅",
+  "short_name": "__MSG_hanmeimei__",
   "web_accessible_resources": [
     {
       "resources": [
@@ -80,5 +80,6 @@
       ],
       "use_dynamic_url": true
     }
-  ]
+  ],
+  "default_locale": "en"
 }

@@ -1,0 +1,716 @@
+{
+  "extensionName": {
+    "message": "Hanmeimei · Bilingual Web Translator"
+  },
+  "extensionDescription": {
+    "message": "Read Chinese and English side by side, translate selections, hear US and UK pronunciations, and save vocabulary locally."
+  },
+  "toolbarTitle": {
+    "message": "Hanmeimei · Web Translator"
+  },
+  "hanmeimei": {
+    "message": "Hanmeimei"
+  },
+  "vocabulary": {
+    "message": "Vocabulary"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "autoDetect": {
+    "message": "Auto-detect"
+  },
+  "targetLanguage": {
+    "message": "Target language"
+  },
+  "simplifiedChinese": {
+    "message": "Simplified Chinese"
+  },
+  "english": {
+    "message": "English"
+  },
+  "translationService": {
+    "message": "Translation service"
+  },
+  "signInWithChatgpt": {
+    "message": "Sign in with ChatGPT ↗"
+  },
+  "translatePage": {
+    "message": "Translate page"
+  },
+  "readAloud": {
+    "message": "Read aloud"
+  },
+  "readAloudLabel": {
+    "message": "Read aloud"
+  },
+  "translation": {
+    "message": "Translation"
+  },
+  "original": {
+    "message": "Original"
+  },
+  "alternateBoth": {
+    "message": "Alternate both"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "stop": {
+    "message": "Stop"
+  },
+  "hanmeimeiSettingsAndVocabulary": {
+    "message": "Hanmeimei · Settings and vocabulary"
+  },
+  "reading": {
+    "message": "Reading"
+  },
+  "translatePageShowOriginal": {
+    "message": "Translate page / Show original"
+  },
+  "changeShortcutInBrowser": {
+    "message": "Change shortcut in browser"
+  },
+  "keyboardShortcut": {
+    "message": "Keyboard shortcut"
+  },
+  "floatingTranslationButton": {
+    "message": "Floating translation button"
+  },
+  "theButtonFoldsIntoTheRight": {
+    "message": "The button folds into the right edge. Click it to switch between bilingual and original text."
+  },
+  "sitesWithTheButtonHidden": {
+    "message": "Sites with the button hidden"
+  },
+  "showTranslationsOnSelection": {
+    "message": "Show translations on selection"
+  },
+  "whenOffSelectTextAndClick": {
+    "message": "When off, select text and click the Hanmeimei icon to translate."
+  },
+  "privacy": {
+    "message": "Privacy"
+  },
+  "shareFeatureUsageCounts": {
+    "message": "Share feature usage counts"
+  },
+  "offByDefaultCloudflareCountsFeature": {
+    "message": "Off by default. Cloudflare counts feature uses without receiving URLs, selected text, translations or saved words. Turn this off at any time."
+  },
+  "privacyPolicy": {
+    "message": "Privacy policy"
+  },
+  "speech": {
+    "message": "Speech"
+  },
+  "pageAndPhraseVoice": {
+    "message": "Page and phrase voice"
+  },
+  "preferEdgeOnlineVoices": {
+    "message": "Prefer Edge online voices"
+  },
+  "browserDefault": {
+    "message": "Browser default"
+  },
+  "englishVoice": {
+    "message": "English voice"
+  },
+  "chineseVoice": {
+    "message": "Chinese voice"
+  },
+  "speed": {
+    "message": "Speed"
+  },
+  "forIndividualWordsEdgeTtsUses": {
+    "message": "For individual words, Edge TTS uses Jenny (US) and Sonia (UK). Only the word is sent to Microsoft when you click play. The voice settings above apply to general reading."
+  },
+  "provider": {
+    "message": "Provider"
+  },
+  "signInWithChatgptLabel": {
+    "message": "Sign in with ChatGPT ↗"
+  },
+  "cancelSignIn": {
+    "message": "Cancel sign-in"
+  },
+  "openATerminalInTheIncluded": {
+    "message": "Open a terminal in the included chatgpt-helper folder and run these commands in order"
+  },
+  "requiresNodeJs22OrLater": {
+    "message": "Requires Node.js 22 or later. After setup, click Sign in again."
+  },
+  "signOut": {
+    "message": "Sign out"
+  },
+  "apiEndpoint": {
+    "message": "API endpoint"
+  },
+  "azureRegion": {
+    "message": "Azure region"
+  },
+  "eGEastasia": {
+    "message": "e.g. eastasia"
+  },
+  "model": {
+    "message": "Model"
+  },
+  "enterTheModelName": {
+    "message": "Enter the model name"
+  },
+  "backUpSettingsToGithub": {
+    "message": "Back up settings to GitHub"
+  },
+  "settingsAreSavedLocallyOnlineTranslation": {
+    "message": "Settings are saved locally. Online translation sends text to the selected provider. Phonetics are looked up locally. Words and settings are uploaded to GitHub only after confirmation. Keys stay on this device."
+  },
+  "testConnection": {
+    "message": "Test connection"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "clear": {
+    "message": "Clear"
+  },
+  "exportCsv": {
+    "message": "Export CSV"
+  },
+  "exportJson": {
+    "message": "Export JSON"
+  },
+  "githubBackup": {
+    "message": "GitHub backup"
+  },
+  "connectGithub": {
+    "message": "Connect GitHub"
+  },
+  "afterConfirmationOnlyWordsPhoneticsAnd": {
+    "message": "After confirmation, only words, phonetics and definitions are backed up to your private duidu-vocabulary repository. Keys and settings are excluded."
+  },
+  "backUpNow": {
+    "message": "Back up now"
+  },
+  "mergeBackup": {
+    "message": "Merge backup"
+  },
+  "backUpReadingVoiceProviderAnd": {
+    "message": "Back up reading, voice, provider and model preferences and the list of disabled sites. Keys, endpoints and accounts stay on this device."
+  },
+  "backUpSettings": {
+    "message": "Back up settings"
+  },
+  "restoreSettings": {
+    "message": "Restore settings"
+  },
+  "searchWordsOrDefinitions": {
+    "message": "Search words or definitions"
+  },
+  "useTheBookmarkOnASelection": {
+    "message": "Use the bookmark on a selection card to save your first word."
+  },
+  "noWordsToExport": {
+    "message": "No words to export."
+  },
+  "wordPhoneticsDefinition": {
+    "message": "Word,Phonetics,Definition"
+  },
+  "hanmeimeiVocabulary": {
+    "message": "Hanmeimei-vocabulary-"
+  },
+  "exported": {
+    "message": "Exported"
+  },
+  "words": {
+    "message": "words."
+  },
+  "reconnect": {
+    "message": "Reconnect"
+  },
+  "enterTheCodeOnGithub": {
+    "message": "Enter the code on GitHub"
+  },
+  "andReturnHereWhenFinished": {
+    "message": "and return here when finished."
+  },
+  "installOrUpdateTheHanmeimeiHelper": {
+    "message": "Install or update the Hanmeimei helper and check that GitHub CLI is installed."
+  },
+  "invalidSettingsCheckTheBackupVersion": {
+    "message": "Invalid settings. Check the backup version."
+  },
+  "connectingToGithub": {
+    "message": "Connecting to GitHub…"
+  },
+  "connectedNothingHasBeenUploaded": {
+    "message": "Connected. Nothing has been uploaded."
+  },
+  "connectGithubFirst": {
+    "message": "Connect GitHub first."
+  },
+  "backUpSavedPreferencesAnd": {
+    "message": "Back up saved preferences and"
+  },
+  "disabledSitesTo": {
+    "message": "disabled sites to"
+  },
+  "duiduVocabularyPrivateInSettingsJson": {
+    "message": "/duidu-vocabulary (private) in settings.json? The repository will be created if needed. History is retained. Endpoints, keys and accounts are excluded."
+  },
+  "canceled": {
+    "message": "Canceled"
+  },
+  "updateTheNativeHelper": {
+    "message": "Update the native helper."
+  },
+  "settingsBackedUpToGithub": {
+    "message": "Settings backed up to GitHub."
+  },
+  "restoreFrom": {
+    "message": "Restore from @"
+  },
+  "switchTo": {
+    "message": "? Switch to"
+  },
+  "andReplaceTheDisabledListWith": {
+    "message": "and replace the disabled list with"
+  },
+  "sitesLocalKeysAndEndpointsWill": {
+    "message": "sites. Local keys and endpoints will stay unchanged."
+  },
+  "yourVocabularyIsEmptyTheBackup": {
+    "message": "Your vocabulary is empty. The backup was not changed."
+  },
+  "backUp": {
+    "message": "Back up"
+  },
+  "wordsTo": {
+    "message": "words to"
+  },
+  "duiduVocabularyPrivateThisCreatesThe": {
+    "message": "/duidu-vocabulary (private)? This creates the repository if needed and updates words.json, keeping earlier versions."
+  },
+  "backingUp": {
+    "message": "Backing up…"
+  },
+  "backedUp": {
+    "message": "Backed up"
+  },
+  "merge": {
+    "message": "Merge"
+  },
+  "remoteWordsExistingLocalEntriesTake": {
+    "message": "remote words? Existing local entries take precedence."
+  },
+  "restored": {
+    "message": "Restored"
+  },
+  "newWordsExistingEntriesAreUnchanged": {
+    "message": "new words. Existing entries are unchanged."
+  },
+  "settingsRestoredCheckYourLocalEndpoints": {
+    "message": "Settings restored. Check your local endpoints and keys."
+  },
+  "hideFloatingButton": {
+    "message": "Hide floating button"
+  },
+  "floatingButtonVisibility": {
+    "message": "Floating button visibility"
+  },
+  "hideUntilReload": {
+    "message": "Hide until reload"
+  },
+  "hideOnThisSite": {
+    "message": "Hide on this site"
+  },
+  "hideEverywhere": {
+    "message": "Hide everywhere"
+  },
+  "showOriginal": {
+    "message": "Show original"
+  },
+  "translatingClickToCancel": {
+    "message": "Translating… Click to cancel"
+  },
+  "hanmeimeiLabel": {
+    "message": "Hanmeimei ·"
+  },
+  "playbackFailedCheckYourSystemVoices": {
+    "message": "Playback failed. Check your system voices or choose another voice."
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copyFailedSelectTheTextAnd": {
+    "message": "Copy failed. Select the text and copy it manually."
+  },
+  "vocabularyLabel": {
+    "message": "vocabulary"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "pronunciation": {
+    "message": "pronunciation"
+  },
+  "hanmeimeiTranslateSelection": {
+    "message": "Hanmeimei · Translate selection"
+  },
+  "hanmeimeiSelection": {
+    "message": "Hanmeimei selection"
+  },
+  "translateToChinese": {
+    "message": "Translate to Chinese"
+  },
+  "translateToEnglish": {
+    "message": "Translate to English"
+  },
+  "saveToVocabulary": {
+    "message": "Save to vocabulary"
+  },
+  "removeFromVocabulary": {
+    "message": "Remove from vocabulary"
+  },
+  "us": {
+    "message": "US"
+  },
+  "uk": {
+    "message": "UK"
+  },
+  "pronunciationLabel": {
+    "message": " pronunciation"
+  },
+  "translating": {
+    "message": "Translating…"
+  },
+  "noIpaAvailable": {
+    "message": "No IPA available"
+  },
+  "noTranslatableParagraphsFound": {
+    "message": "No translatable paragraphs found"
+  },
+  "hanmeimeiWasUpdatedRefreshThisPage": {
+    "message": "Hanmeimei was updated. Refresh this page and try again."
+  },
+  "noReadableTextFound": {
+    "message": "No readable text found"
+  },
+  "thisPageIsRestrictedOpenA": {
+    "message": "This page is restricted. Open a regular web page."
+  },
+  "couldNotConnectToHanmeimei": {
+    "message": "Could not connect to Hanmeimei"
+  },
+  "allowHanmeimeiAccessToThisSite": {
+    "message": "Allow Hanmeimei access to this site and try again."
+  },
+  "couldNotConnectRetryOrRefresh": {
+    "message": "Could not connect. Retry or refresh the page."
+  },
+  "pageNotRespondingTryAgain": {
+    "message": "Page not responding. Try again."
+  },
+  "reconnectAndTranslate": {
+    "message": "Reconnect and translate"
+  },
+  "showOriginalLabel": {
+    "message": "Show original"
+  },
+  "resume": {
+    "message": "Resume"
+  },
+  "preparingTranslation": {
+    "message": "Preparing translation…"
+  },
+  "translatingLabel": {
+    "message": "Translating…"
+  },
+  "couldNotSaveTryChangingThis": {
+    "message": "Could not save. Try changing this setting again."
+  },
+  "unassigned": {
+    "message": "Unassigned"
+  },
+  "edit": {
+    "message": "· Edit"
+  },
+  "automatic": {
+    "message": "Automatic"
+  },
+  "leaveBlankForAutomaticSelection": {
+    "message": "Leave blank for automatic selection"
+  },
+  "noLoginOrKeyNeededThe": {
+    "message": "No login or key needed. The native helper downloads Hy-MT2 1.8B from Hugging Face (about 1.13 GB) on first use. It then runs offline."
+  },
+  "runAnOpenaiCompatibleHyMt2": {
+    "message": "Run an OpenAI-compatible Hy-MT2 server locally. Enter its local address and model name. No cloud key is required."
+  },
+  "enterATencentCloudTokenhubApi": {
+    "message": "Enter a Tencent Cloud TokenHub API key and an enabled model name. Your Tencent Cloud plan determines the cost."
+  },
+  "noKeyNeededNetworkConditionsAnd": {
+    "message": "No key needed. Network conditions and rate limits may affect translation."
+  },
+  "translateLocallyInDesktopChromeDownload": {
+    "message": "Translate locally in desktop Chrome. Download the Chinese–English language packs before first use. Page text stays on your device."
+  },
+  "noKeyNeededUpTo5": {
+    "message": "No key needed. Up to 5,000 characters daily. Best for words and short passages. Text is sent to MyMemory."
+  },
+  "noKeyRequiredByDefaultTries": {
+    "message": "No key required by default. Tries Edge translation first, then Microsoft online. You can also enter an Azure Translator key."
+  },
+  "signInOnTheOfficialAuthorization": {
+    "message": "Sign in on the official authorization page. Model requests use your account quota."
+  },
+  "enterABaseUrlEndingIn": {
+    "message": "Enter a base URL ending in /v1 or a full /chat/completions URL."
+  },
+  "enterABaseUrlEndingInLabel": {
+    "message": "Enter a base URL ending in /v1 or a full /messages URL."
+  },
+  "prepareLanguagePacks": {
+    "message": "Prepare language packs"
+  },
+  "setUpAndTestModel": {
+    "message": "Set up and test model"
+  },
+  "connectingToChatgpt": {
+    "message": "Connecting to ChatGPT…"
+  },
+  "completeSignInInYourBrowser": {
+    "message": "Complete sign-in in your browser…"
+  },
+  "checkingAuthorization": {
+    "message": "Checking authorization…"
+  },
+  "signedInWithModelAccess": {
+    "message": "Signed in with model access"
+  },
+  "signedInAuthorizeModelAccess": {
+    "message": "Signed in. Authorize model access."
+  },
+  "signedOut": {
+    "message": "Signed out"
+  },
+  "noMatchingWords": {
+    "message": "No matching words"
+  },
+  "couldNotUpdatePhoneticsReopenVocabulary": {
+    "message": "Could not update phonetics. Reopen Vocabulary to retry."
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "playbackFailedCheckYourSystemVoicesLabel": {
+    "message": "Playback failed. Check your system voices."
+  },
+  "downloadingTencentHy": {
+    "message": "Downloading Tencent Hy ·"
+  },
+  "installOrUpdateTheHanmeimeiNative": {
+    "message": "Install or update the Hanmeimei native helper."
+  },
+  "setupCanceled": {
+    "message": "Setup canceled"
+  },
+  "preparingChromeLanguagePacks": {
+    "message": "Preparing Chrome language packs…"
+  },
+  "testing": {
+    "message": "Testing…"
+  },
+  "checkingTencentHy": {
+    "message": "Checking Tencent Hy…"
+  },
+  "modelReadyTestingTranslation": {
+    "message": "Model ready. Testing translation…"
+  },
+  "tencentHyOfflineHello": {
+    "message": "Tencent Hy offline · Hello →"
+  },
+  "localTranslationReadyHello": {
+    "message": "Local translation ready · Hello →"
+  },
+  "connected": {
+    "message": "Connected ·"
+  },
+  "microsoftTranslator": {
+    "message": "Microsoft Translator"
+  },
+  "chromeOnDevice": {
+    "message": "Chrome on-device"
+  },
+  "tencentHyOffline": {
+    "message": "Tencent Hy offline"
+  },
+  "tencentHunyuanApi": {
+    "message": "Tencent Hunyuan API"
+  },
+  "localHyMt2": {
+    "message": "Local Hy-MT2"
+  },
+  "chatgptSignIn": {
+    "message": "ChatGPT sign-in"
+  },
+  "openaiCompatible": {
+    "message": "OpenAI-compatible"
+  },
+  "claudeCompatible": {
+    "message": "Claude-compatible"
+  },
+  "extensionUpdatedRefreshThePage": {
+    "message": "Extension updated. Refresh the page."
+  },
+  "edgeTtsPlaybackFailedTryAgain": {
+    "message": "Edge TTS playback failed. Try again."
+  },
+  "localTranslationRequiresHttps": {
+    "message": "Local translation requires HTTPS."
+  },
+  "useDesktopChromeWithBuiltIn": {
+    "message": "Use desktop Chrome with built-in translation support."
+  },
+  "thisLanguagePairIsUnavailableCheck": {
+    "message": "This language pair is unavailable. Check your Chrome version, browser policies and free disk space."
+  },
+  "downloadingChromeLanguagePack": {
+    "message": "Downloading Chrome language pack ·"
+  },
+  "downloadStalledCheckChromeComponentUpdates": {
+    "message": "Download stalled. Check Chrome component updates and your connection, then retry."
+  },
+  "clickPrepareLanguagePacksInSettings": {
+    "message": "Click Prepare language packs in Settings or click the floating button to enable local translation."
+  },
+  "localTranslationIsUnavailableCloseOther": {
+    "message": "Local translation is unavailable. Close other local translation tabs, check component updates and retry."
+  },
+  "select": {
+    "message": "Select"
+  },
+  "couldNotSaveUsagePreferencesTry": {
+    "message": "Could not save usage preferences. Try again."
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "hanmeimeiWillRetryPhoneticsWhenYou": {
+    "message": "Hanmeimei will retry phonetics when you reopen Vocabulary."
+  },
+  "hanmeimeiTranslatePageShowOriginal": {
+    "message": "Hanmeimei · Translate page / Show original"
+  },
+  "hanmeimeiTranslateSelectionLabel": {
+    "message": "Hanmeimei · Translate selection"
+  },
+  "hanmeimeiCouldNotConnectToThis": {
+    "message": "Hanmeimei could not connect to this page"
+  },
+  "theShortcutCouldNotReachThis": {
+    "message": "The shortcut could not reach this page"
+  },
+  "serviceReturned": {
+    "message": "Service returned"
+  },
+  "checkYourNetworkKeyOrQuota": {
+    "message": ". Check your network, key or quota."
+  },
+  "onlyEnglishWordsAreSupported": {
+    "message": "Only English words are supported."
+  },
+  "updateTheHanmeimeiNativeHelperAnd": {
+    "message": "Update the Hanmeimei native helper and run node edge.mjs."
+  },
+  "signInAlreadyInProgressFinish": {
+    "message": "Sign-in already in progress. Finish or cancel it first."
+  },
+  "connectionTimedOutCheckYourNetwork": {
+    "message": "Connection timed out. Check your network and native helper."
+  },
+  "signInWindowClosedTrySigning": {
+    "message": "Sign-in window closed. Try signing in again."
+  },
+  "authorizationCanceled": {
+    "message": "Authorization canceled"
+  },
+  "couldNotOpenTheAuthorizationPage": {
+    "message": "Could not open the authorization page. Check browser permissions."
+  },
+  "nativeHelperNotDetectedFollowThe": {
+    "message": "Native helper not detected. Follow the setup instructions below."
+  },
+  "couldNotStartTheNativeHelper": {
+    "message": "Could not start the native helper. Check Node.js and the helper path."
+  },
+  "microsoftTranslatorReturnedNoValidTranslation": {
+    "message": "Microsoft Translator returned no valid translation"
+  },
+  "dailyMymemoryAllowanceReached": {
+    "message": "Daily MyMemory allowance reached"
+  },
+  "mymemoryReturnedNoTranslation": {
+    "message": "MyMemory returned no translation"
+  },
+  "useHttpsOrALocalEndpoint": {
+    "message": "Use HTTPS or a local endpoint"
+  },
+  "enterAnApiEndpointWithoutKeys": {
+    "message": "Enter an API endpoint without keys or query parameters"
+  },
+  "localTencentHyInferenceTimedOut": {
+    "message": "Local Tencent Hy inference timed out."
+  },
+  "installOrUpdateTheHanmeimeiHelperLabel": {
+    "message": "Install or update the Hanmeimei helper and Hy runtime."
+  },
+  "localHyMt2RequiresALocal": {
+    "message": "Local Hy-MT2 requires a local address."
+  },
+  "enterTheModelNameUsedBy": {
+    "message": "Enter the model name used by your local server."
+  },
+  "couldNotReachHyMt2Check": {
+    "message": "Could not reach Hy-MT2. Check the local server and port."
+  },
+  "enterAModelNameAndApi": {
+    "message": "Enter a model name and API key in Settings first"
+  },
+  "dictionaryUnavailable": {
+    "message": "Dictionary unavailable"
+  },
+  "notebookPreviewIsStillLoadingTry": {
+    "message": "Notebook preview is still loading. Try again shortly."
+  },
+  "invalidProviderSettings": {
+    "message": "Invalid provider settings"
+  },
+  "invalidSettings": {
+    "message": "Invalid settings"
+  },
+  "invalidVisibilityScope": {
+    "message": "Invalid visibility scope"
+  },
+  "providerChangedTranslateAgain": {
+    "message": "Provider changed. Translate again."
+  },
+  "chromeOnDeviceTranslationRunsOnly": {
+    "message": "Chrome on-device translation runs only within browser pages. Text was not sent online."
+  },
+  "noTranslationReceivedCheckTheApi": {
+    "message": "No translation received. Check the API response format."
+  },
+  "actionUnavailable": {
+    "message": "Action unavailable"
+  },
+  "invalidBackupYourVocabularyWasNot": {
+    "message": "Invalid backup. Your vocabulary was not changed."
+  },
+  "networkErrorCheckYourTranslationService": {
+    "message": "Network error. Check your translation service."
+  },
+  "uiLanguage": {
+    "message": "en"
+  }
+}

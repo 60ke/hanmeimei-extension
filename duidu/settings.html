@@ -3,155 +3,151 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>韩梅梅 · 设置与生词本</title
+  /><title>__MSG_hanmeimeiSettingsAndVocabulary__</title
   ><link rel="stylesheet" href="ui.css" />
   <body>
     <main>
       <header>
-        <div class="brand"><img src="icons/48.png" alt="" />韩梅梅</div>
+        <div class="brand"><img src="icons/48.png" alt="" />__MSG_hanmeimei__</div>
         <nav>
-          <button id="book" class="icon" data-icon="book">生词本</button
-          ><button id="settings" class="icon" data-icon="gear">设置</button>
+          <button id="book" class="icon" data-icon="book">__MSG_vocabulary__</button
+          ><button id="settings" class="icon" data-icon="gear">__MSG_settings__</button>
         </nav>
       </header>
       <div id="prefs">
         <section>
-          <h2>阅读</h2>
+          <h2>__MSG_reading__</h2>
           <div class="row">
-            <span>翻译网页 / 恢复原文</span
-            ><button id="shortcut" title="在浏览器中修改快捷键">快捷键</button>
+            <span>__MSG_translatePageShowOriginal__</span
+            ><button id="shortcut" title="__MSG_changeShortcutInBrowser__">__MSG_keyboardShortcut__</button>
           </div>
-          <label>网页悬浮翻译按钮<input type="checkbox" id="floating" /></label>
-          <small>闲置时自动收至右侧边缘，点击切换双语和原文。</small>
+          <label>__MSG_floatingTranslationButton__<input type="checkbox" id="floating" /></label>
+          <small>__MSG_theButtonFoldsIntoTheRight__</small>
           <details id="siteBox" hidden>
-            <summary>已禁用悬浮按钮的网站 <span id="siteCount"></span></summary>
+            <summary>__MSG_sitesWithTheButtonHidden__ <span id="siteCount"></span></summary>
             <div id="siteList"></div>
           </details>
-          <label>划词自动弹出<input type="checkbox" id="auto" /></label
-          ><small>关闭后，选中文字只显示韩梅梅图标，点击才翻译。</small>
+          <label>__MSG_showTranslationsOnSelection__<input type="checkbox" id="auto" /></label
+          ><small>__MSG_whenOffSelectTextAndClick__</small>
         </section>
         <section>
-          <h2>隐私</h2>
-          <label>分享功能使用统计<input type="checkbox" id="usage" /></label>
+          <h2>__MSG_privacy__</h2>
+          <label>__MSG_shareFeatureUsageCounts__<input type="checkbox" id="usage" /></label>
           <small
-            >默认关闭。开启后通过 Cloudflare
-            统计功能使用次数，不发送网址、选中文字、译文或生词。可随时关闭。<a
+            >__MSG_offByDefaultCloudflareCountsFeature__<a
               href="https://60ke.github.io/apps/privacy.html"
               target="_blank"
               rel="noreferrer"
-              >隐私说明</a
+              >__MSG_privacyPolicy__</a
             ></small
           >
         </section>
         <section>
-          <h2>朗读</h2>
+          <h2>__MSG_speech__</h2>
           <label
-            >全文与短语语音<select id="voice">
-              <option value="edge">优先 Edge 在线语音</option>
-              <option value="system">浏览器默认语音</option>
+            >__MSG_pageAndPhraseVoice__<select id="voice">
+              <option value="edge">__MSG_preferEdgeOnlineVoices__</option>
+              <option value="system">__MSG_browserDefault__</option>
             </select></label
           >
           <label
-            >朗读内容<select id="read">
-              <option value="translated">译文</option>
-              <option value="source">原文</option>
-              <option value="both">双语交替</option>
+            >__MSG_readAloudLabel__<select id="read">
+              <option value="translated">__MSG_translation__</option>
+              <option value="source">__MSG_original__</option>
+              <option value="both">__MSG_alternateBoth__</option>
             </select></label
           >
-          <label>英语音色<select id="enVoice"></select></label
-          ><label>中文音色<select id="zhVoice"></select></label>
+          <label>__MSG_englishVoice__<select id="enVoice"></select></label
+          ><label>__MSG_chineseVoice__<select id="zhVoice"></select></label>
           <label
-            >语速 <span id="speed"></span
+            >__MSG_speed__ <span id="speed"></span
             ><input type="range" min=".5" max="2" step=".1" id="rate"
           /></label>
           <small
-            >划词和生词本的英美发音使用 Edge TTS（美式 Jenny、英式
-            Sonia）。点击时仅将单词发送给微软。上方音色选项用于普通朗读。</small
+            >__MSG_forIndividualWordsEdgeTtsUses__</small
           >
         </section>
         <section>
-          <h2>翻译服务</h2>
-          <label>服务商<select id="service"></select></label>
+          <h2>__MSG_translationService__</h2>
+          <label>__MSG_provider__<select id="service"></select></label>
           <div id="auth" hidden>
-            <button id="login">使用 ChatGPT 登录 ↗</button
+            <button id="login">__MSG_signInWithChatgptLabel__</button
             ><small id="account" role="status"></small
-            ><button id="cancelAuth" hidden>取消授权</button>
+            ><button id="cancelAuth" hidden>__MSG_cancelSignIn__</button>
             <div id="helperGuide" hidden>
-              在随附的 chatgpt-helper 目录中打开终端，依次运行
+              __MSG_openATerminalInTheIncluded__
               <pre>
 npm ci --ignore-scripts
 node install.mjs</pre>
-              需要 Node.js 22 或更新版本。安装完成后再次点击登录。
+              __MSG_requiresNodeJs22OrLater__
             </div>
-            <button id="logout" hidden>退出授权</button>
+            <button id="logout" hidden>__MSG_signOut__</button>
           </div>
           <label
-            >API 地址<input id="url" type="url" autocomplete="off"
+            >__MSG_apiEndpoint__<input id="url" type="url" autocomplete="off"
           /></label>
           <label
             >API Key<input id="key" type="password" autocomplete="off"
           /></label>
           <label
-            >Azure 区域<input id="region" placeholder="如 eastasia"
+            >__MSG_azureRegion__<input id="region" placeholder="__MSG_eGEastasia__"
           /></label>
-          <label>模型<input id="model" placeholder="填写模型名称" /></label>
+          <label>__MSG_model__<input id="model" placeholder="__MSG_enterTheModelName__" /></label>
           <small id="tip"></small>
         </section>
         <section>
           <details id="configBackup">
-            <summary>GitHub 设置备份</summary>
+            <summary>__MSG_backUpSettingsToGithub__</summary>
             <div id="configSlot"></div>
           </details>
         </section>
         <small
-          >设置更改自动保存到本机。使用在线翻译时，文字会发送给所选服务。英文音标在本机查询。生词和设置仅在确认备份后上传
-          GitHub，密钥留在本机。</small
+          >__MSG_settingsAreSavedLocallyOnlineTranslation__</small
         >
         <footer>
           <div class="actions">
-            <button id="test" class="primary">测试连接</button>
+            <button id="test" class="primary">__MSG_testConnection__</button>
           </div>
           <div class="task-status">
             <output id="msg" role="status"></output>
-            <button id="cancelTest" hidden>取消</button
-            ><button id="clearTest" hidden>清除</button>
+            <button id="cancelTest" hidden>__MSG_cancel__</button
+            ><button id="clearTest" hidden>__MSG_clear__</button>
           </div>
         </footer>
       </div>
       <section id="words" hidden>
-        <h2>生词本　<span id="count"></span></h2>
+        <h2>__MSG_vocabulary__　<span id="count"></span></h2>
         <div class="book-tools">
-          <button id="csv">导出 CSV</button><button id="json">导出 JSON</button
-          ><button id="git" aria-expanded="false">GitHub 备份</button>
+          <button id="csv">__MSG_exportCsv__</button><button id="json">__MSG_exportJson__</button
+          ><button id="git" aria-expanded="false">__MSG_githubBackup__</button>
         </div>
         <div id="bookSlot">
           <div id="backup" hidden>
             <div class="row">
               <strong id="ghUser">GitHub</strong
-              ><button id="ghConnect">连接 GitHub</button>
+              ><button id="ghConnect">__MSG_connectGithub__</button>
             </div>
             <small
-              >仅在确认后备份单词、音标和释义到自己的私有仓库
-              duidu-vocabulary，不上传密钥或设置。</small
+              >__MSG_afterConfirmationOnlyWordsPhoneticsAnd__</small
             >
             <div class="actions">
-              <button id="pushWords" disabled>立即备份</button
-              ><button id="pullWords" disabled>合并恢复</button>
+              <button id="pushWords" disabled>__MSG_backUpNow__</button
+              ><button id="pullWords" disabled>__MSG_mergeBackup__</button>
             </div>
             <small id="configHint"
-              >同步已保存的阅读、朗读、翻译服务、模型名和禁用网站列表。密钥、接口地址和账号留在本机。</small
+              >__MSG_backUpReadingVoiceProviderAnd__</small
             >
             <div class="actions" id="configActions">
-              <button id="pushConfig" disabled>备份设置</button
-              ><button id="pullConfig" disabled>恢复设置</button>
+              <button id="pushConfig" disabled>__MSG_backUpSettings__</button
+              ><button id="pullConfig" disabled>__MSG_restoreSettings__</button>
             </div>
             <output id="ghMsg" role="status"></output>
           </div>
         </div>
         <output id="bookMsg" role="status"></output>
-        <input id="search" placeholder="搜索单词或释义" type="search" />
+        <input id="search" placeholder="__MSG_searchWordsOrDefinitions__" type="search" />
         <div id="list"></div>
-        <small id="empty">点击划词卡片上的书签，收藏第一个单词。</small>
+        <small id="empty">__MSG_useTheBookmarkOnASelection__</small>
       </section>
     </main>
     <script src="shared.js"></script>

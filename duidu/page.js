@@ -134,7 +134,7 @@
         .dismiss{position:absolute;right:4px;top:-8px;width:17px;height:17px;border-radius:50%;font:14px/14px Arial,sans-serif;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .14s}
         .dismiss.ready,.dismiss:focus-visible,.dismiss[aria-expanded=true]{opacity:1;pointer-events:auto}
         .dismiss:hover,.hide-menu button:hover,.hide-menu button:focus-visible{background:var(--key);color:var(--ink)}
-        .hide-menu{position:absolute;right:8px;bottom:66px;pointer-events:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;width:144px;padding:5px;box-shadow:var(--shadow);box-sizing:border-box;max-height:calc(55vh - 44px);overflow:auto}
+        .hide-menu{position:absolute;right:8px;bottom:66px;pointer-events:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;width:166px;padding:5px;box-shadow:var(--shadow);box-sizing:border-box;max-height:calc(55vh - 44px);overflow:auto}
         .hide-menu button{width:100%;height:33px;display:block;text-align:left;background:transparent;border:0;border-radius:7px;box-shadow:none;padding:0 11px}
         @media(prefers-reduced-motion:reduce){button.toggle,button.dismiss{transition:none}}
         @media print{button,.hide-menu{display:none}}
@@ -219,14 +219,14 @@
       const dismiss = el("button", "×", root);
       dismiss.className = "dismiss";
       dismiss.type = "button";
-      dismiss.title = "隐藏悬浮按钮";
+      dismiss.title = hmmText("hideFloatingButton");
       dismiss.setAttribute("aria-label", dismiss.title);
       dismiss.setAttribute("aria-expanded", "false");
       const menu = el("div", "", root);
       menu.className = "hide-menu";
       menu.hidden = true;
       menu.setAttribute("role", "group");
-      menu.setAttribute("aria-label", "悬浮按钮显示范围");
+      menu.setAttribute("aria-label", hmmText("floatingButtonVisibility"));
       function outside(e) {
         if (e.target !== host) closeMenu();
       }
@@ -245,9 +245,9 @@
         fold();
       }
       for (const [scope, label] of [
-        ["once", "单次隐藏"],
-        ["site", "在此网站禁用"],
-        ["global", "全局禁用"],
+        ["once", hmmText("hideUntilReload")],
+        ["site", hmmText("hideOnThisSite")],
+        ["global", hmmText("hideEverywhere")],
       ]) {
         const option = el("button", label, menu);
         option.type = "button";
@@ -301,10 +301,13 @@
       translated = inFrame ? remoteCurrent : current > 0;
     dock.tip.textContent = enabled
       ? translated
-        ? "恢复原文"
-        : "正在翻译，点击取消"
-      : "翻译网页";
-    dock.button.setAttribute("aria-label", "韩梅梅 · " + dock.tip.textContent);
+        ? hmmText("showOriginal")
+        : hmmText("translatingClickToCancel")
+      : hmmText("translatePage");
+    dock.button.setAttribute(
+      "aria-label",
+      hmmText("hanmeimeiLabel") + " " + dock.tip.textContent,
+    );
     dock.button.setAttribute("aria-pressed", String(enabled && translated));
   }
 
@@ -331,7 +334,7 @@
     setTimeout(() => host.remove(), 4400);
   }
   listen(window, "duidu-speech-error", (e) => {
-    notice(e.detail?.edge || "朗读失败，请检查系统语音或更换音色");
+    notice(e.detail?.edge || hmmText("playbackFailedCheckYourSystemVoices"));
   });
   let selectionId = 0,
     reposition;
@@ -385,14 +388,14 @@
   }
   function actions(parent, text, label) {
     const row = el("aside", "", parent);
-    icon(row, "朗读" + label, sound, () => say([text]));
+    icon(row, hmmText("readAloud") + " " + label, sound, () => say([text]));
     copyAction(row, text, label);
     return row;
   }
   function copyAction(row, text, label) {
     const copy = icon(
       row,
-      "复制" + label,
+      hmmText("copy") + " " + label,
       "M9 9H20V21H9Z M15 6V3H4V15H6",
       async () => {
         try {
@@ -406,7 +409,7 @@
             copy.disabled = false;
           }, 1100);
         } catch {
-          notice("无法复制，请选中文字手动复制。");
+          notice(hmmText("copyFailedSelectTheTextAnd"));
         }
       },
     );
@@ -423,13 +426,13 @@
     b.append(svg);
     b.onclick = (e) => {
       metric(
-        title.includes("复制")
+        title.includes(hmmText("copy"))
           ? "copy"
-          : title.includes("生词")
+          : title.includes(hmmText("vocabularyLabel"))
             ? "favorite"
-            : title === "关闭"
+            : title === hmmText("close")
               ? "close"
-              : title.includes("发音")
+              : title.includes(hmmText("pronunciation"))
                 ? "pronounce"
                 : "play",
       );
@@ -473,7 +476,7 @@
     );
     const button = el("button", "", box);
     button.type = "button";
-    button.title = "韩梅梅 · 翻译选中文字";
+    button.title = hmmText("hanmeimeiTranslateSelection");
     button.setAttribute("aria-label", button.title);
     button.append(brandIcon());
     const rects = Array.from(range.getClientRects()).filter(
@@ -537,7 +540,7 @@
         : null;
     const short = /^[a-z'-]{1,60}$/i.test(text);
     box.setAttribute("role", "dialog");
-    box.setAttribute("aria-label", "韩梅梅划词翻译");
+    box.setAttribute("aria-label", hmmText("hanmeimeiSelection"));
     el(
       "style",
       `
@@ -570,7 +573,13 @@
     metric("lookup");
     const head = el("header", "", box);
     head.append(brandIcon());
-    el("span", lang(text) === "en" ? "翻译为中文" : "翻译为英语", head);
+    el(
+      "span",
+      lang(text) === "en"
+        ? hmmText("translateToChinese")
+        : hmmText("translateToEnglish"),
+      head,
+    );
     const widthFor = (t) =>
       Math.min(560, Math.max(280, Math.ceil(t.length * 4.5 + 135)));
     let width = widthFor(text);
@@ -583,7 +592,7 @@
       saved = false;
     const save = icon(
       head,
-      "加入生词本",
+      hmmText("saveToVocabulary"),
       "M6 3H18V21L12 17L6 21Z",
       async () => {
         save.disabled = true;
@@ -600,10 +609,12 @@
     save.disabled = true;
     function mark() {
       save.querySelector("svg").style.fill = saved ? "currentColor" : "none";
-      save.title = saved ? "移出生词本" : "加入生词本";
+      save.title = saved
+        ? hmmText("removeFromVocabulary")
+        : hmmText("saveToVocabulary");
       save.setAttribute("aria-label", save.title);
     }
-    icon(head, "关闭", "M6 6L18 18M18 6L6 18", close);
+    icon(head, hmmText("close"), "M6 6L18 18M18 6L6 18", close);
     const source = el("div", "", box);
     source.className = short ? "source word" : "source";
     const wordIpa = [];
@@ -613,25 +624,25 @@
       title.style.cssText =
         "position:static;background:none;padding:0;border:0";
       el("article", text, title);
-      copyAction(title, text, "原文");
+      copyAction(title, text, hmmText("original"));
       const accents = el("aside", "", source);
       accents.className = "accents";
       for (const [label, accent] of [
-        ["美", "en-US"],
-        ["英", "en-GB"],
+        [hmmText("us"), "en-US"],
+        [hmmText("uk"), "en-GB"],
       ]) {
         el("small", label, accents);
         wordIpa.push(el("span", "…", accents));
-        icon(accents, label + "式发音", sound, (e) =>
+        icon(accents, label + hmmText("pronunciationLabel"), sound, (e) =>
           say([text], accent, e.currentTarget),
         );
       }
     } else {
       el("article", text, source);
-      actions(source, text, "原文");
+      actions(source, text, hmmText("original"));
     }
     const translated = el("div", "", box);
-    const result = el("article", "翻译中…", translated);
+    const result = el("article", hmmText("translating"), translated);
     result.className = "pending";
     result.setAttribute("aria-live", "polite");
     layout();
@@ -642,8 +653,8 @@
             word.ipa = [us && "美 " + us, gb && "英 " + gb]
               .filter(Boolean)
               .join("  ");
-            wordIpa[0].textContent = us || "暂无音标";
-            wordIpa[1].textContent = gb || "暂无音标";
+            wordIpa[0].textContent = us || hmmText("noIpaAvailable");
+            wordIpa[1].textContent = gb || hmmText("noIpaAvailable");
             layout();
           })
       : Promise.resolve();
@@ -660,7 +671,7 @@
       save.disabled = false;
       result.className = "";
       width = Math.max(width, widthFor(translation));
-      actions(translated, translation, "译文");
+      actions(translated, translation, hmmText("translation"));
     } catch (e) {
       result.className = "error";
       result.textContent = e.message;
@@ -982,7 +993,7 @@
     }
     current = [...entries.values()].filter((e) => e.line.textContent).length;
     if (!entries.size) {
-      reset("没有需要翻译的段落");
+      reset(hmmText("noTranslatableParagraphsFound"));
       return;
     }
     pump(epoch);
@@ -991,7 +1002,7 @@
     if (id !== epoch) return;
     const todo = [...entries.values()].filter((e) => !e.started);
     if (!busy && !current && (failed || !todo.length)) {
-      reset(failed || "没有需要翻译的段落");
+      reset(failed || hmmText("noTranslatableParagraphsFound"));
       return;
     }
     while (
@@ -1069,7 +1080,7 @@
   function toggle() {
     metric(active ? "restore" : "translate");
     if (!live()) {
-      notice("韩梅梅已更新，请刷新此页后重试。");
+      notice(hmmText("hanmeimeiWasUpdatedRefreshThisPage"));
       return;
     }
     if (active) {
@@ -1130,7 +1141,7 @@
     }
     waiting = false;
     if (parts.length) say(parts);
-    else notice(failed || "没有可朗读的正文");
+    else notice(failed || hmmText("noReadableTextFound"));
   }
   listen(document, "duidu-reconnect", () => {
     if (live()) return;

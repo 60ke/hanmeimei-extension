@@ -1,5 +1,6 @@
 (() => {
   if (globalThis.duiduShared) return;
+  const hmmText = (key) => chrome.i18n.getMessage(key);
   const defaults = {
     service: "microsoft",
     target: "zh-CN",
@@ -24,16 +25,16 @@
     },
   };
   const providers = {
-    microsoft: "微软翻译",
-    chrome: "Chrome 本地翻译",
+    microsoft: hmmText("microsoftTranslator"),
+    chrome: hmmText("chromeOnDevice"),
     google: "Google",
     memory: "MyMemory",
-    hyoffline: "腾讯 Hy 离线",
-    tencent: "腾讯混元 API",
-    hymt: "腾讯 Hy-MT2 本地",
-    chatgpt: "ChatGPT 授权",
-    openai: "OpenAI 兼容",
-    claude: "Claude 兼容",
+    hyoffline: hmmText("tencentHyOffline"),
+    tencent: hmmText("tencentHunyuanApi"),
+    hymt: hmmText("localHyMt2"),
+    chatgpt: hmmText("chatgptSignIn"),
+    openai: hmmText("openaiCompatible"),
+    claude: hmmText("claudeCompatible"),
   };
   const lang = (t) => (/[\u3400-\u9fff]/.test(t) ? "zh-CN" : "en");
   async function ask(type, data = {}) {
@@ -45,10 +46,11 @@
         !chrome.runtime?.id ||
         /extension context invalidated/i.test(error.message)
       )
-        throw Error("韩梅梅已更新，请刷新此页后重试。");
+        throw Error(hmmText("hanmeimeiWasUpdatedRefreshThisPage"));
       throw error;
     }
-    if (!r || r.error) throw Error(r?.error || "扩展已更新，请刷新网页");
+    if (!r || r.error)
+      throw Error(r?.error || hmmText("extensionUpdatedRefreshThePage"));
     return r.value;
   }
   function speaker() {
@@ -110,7 +112,9 @@
           finish();
           window.dispatchEvent(
             new CustomEvent("duidu-speech-error", {
-              detail: { edge: e.message || "Edge TTS 播放失败，请重试。" },
+              detail: {
+                edge: e.message || hmmText("edgeTtsPlaybackFailedTryAgain"),
+              },
             }),
           );
         }
@@ -235,9 +239,10 @@
     progress = () => {},
     signal,
   ) {
-    if (!globalThis.isSecureContext) throw Error("本地翻译需要 HTTPS 网页。");
+    if (!globalThis.isSecureContext)
+      throw Error(hmmText("localTranslationRequiresHttps"));
     if (!globalThis.Translator || /Edg\//.test(navigator.userAgent))
-      throw Error("请在支持内置翻译的桌面版 Chrome 中使用此功能。");
+      throw Error(hmmText("useDesktopChromeWithBuiltIn"));
     const sourceLanguage = lang(text).slice(0, 2);
     let targetLanguage = c.target.slice(0, 2);
     if (lookup && targetLanguage === sourceLanguage)
@@ -251,10 +256,9 @@
         const status = await Translator.availability(opts);
         signal?.throwIfAborted();
         if (status === "unavailable")
-          throw Error(
-            "Chrome 当前无法使用此语言对，请检查浏览器版本、策略和磁盘空间。",
-          );
-        if (status !== "available") progress("正在准备 Chrome 语言包…");
+          throw Error(hmmText("thisLanguagePairIsUnavailableCheck"));
+        if (status !== "available")
+          progress(hmmText("preparingChromeLanguagePacks"));
         const controller = new AbortController();
         let timeout;
         const reset = () => {
@@ -272,7 +276,8 @@
               m.addEventListener("downloadprogress", (e) => {
                 reset();
                 progress(
-                  "正在下载 Chrome 语言包 · " +
+                  hmmText("downloadingChromeLanguagePack") +
+                    " " +
                     Math.round(e.loaded * 100) +
                     "%",
                 );
@@ -301,17 +306,11 @@
     } catch (e) {
       if (!signal?.aborted) releaseLocal(key);
       if (e.name === "AbortError")
-        throw Error(
-          "语言包下载长时间无进度，请检查 Chrome 组件更新和网络后重试。",
-        );
+        throw Error(hmmText("downloadStalledCheckChromeComponentUpdates"));
       if (e.name === "NotAllowedError")
-        throw Error(
-          "请在设置中点击「准备语言包」，或直接点击网页悬浮按钮以启用本地翻译。",
-        );
+        throw Error(hmmText("clickPrepareLanguagePacksInSettings"));
       if (e.name === "NotSupportedError" || e.name === "OperationError")
-        throw Error(
-          "Chrome 本地引擎或语言包暂不可用。请关闭其他本地翻译标签页，检查组件更新后重试。",
-        );
+        throw Error(hmmText("localTranslationIsUnavailableCloseOther"));
       throw e;
     }
   }
@@ -329,6 +328,7 @@
     return { us, gb };
   }
   Object.assign(globalThis, {
+    hmmText,
     parseIpa,
     cancelLocal() {
       for (const key of localModels.keys())

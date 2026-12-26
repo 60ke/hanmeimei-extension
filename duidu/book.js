@@ -16,12 +16,14 @@
   async function download(ext) {
     const words = await getWords();
     if (!words.length) {
-      $("bookMsg").textContent = "没有可导出的词条。";
+      $("bookMsg").textContent = hmmText("noWordsToExport");
       return;
     }
     const csv = ext === "csv";
     const content = csv
-      ? "\uFEFF单词,音标,释义\r\n" +
+      ? "\uFEFF" +
+        hmmText("wordPhoneticsDefinition") +
+        "\r\n" +
         words
           .map((w) => [w.text, w.ipa, w.translation].map(csvCell).join(","))
           .join("\r\n")
@@ -34,10 +36,14 @@
     const a = document.createElement("a");
     a.href = url;
     a.download =
-      "韩梅梅生词本-" + new Date().toISOString().slice(0, 10) + "." + ext;
+      hmmText("hanmeimeiVocabulary") +
+      new Date().toISOString().slice(0, 10) +
+      "." +
+      ext;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
-    $("bookMsg").textContent = "已导出全部 " + words.length + " 条生词。";
+    $("bookMsg").textContent =
+      hmmText("exported") + " " + words.length + " " + hmmText("words");
   }
   for (const ext of ["csv", "json"]) $(ext).onclick = () => download(ext);
   let owner = "",
@@ -47,7 +53,9 @@
     $("pushConfig").disabled = $("pullConfig").disabled = !owner || working;
     $("ghConnect").disabled = working;
     $("ghUser").textContent = owner ? "@" + owner : "GitHub";
-    $("ghConnect").textContent = owner ? "重新连接" : "连接 GitHub";
+    $("ghConnect").textContent = owner
+      ? hmmText("reconnect")
+      : hmmText("connectGithub");
   }
   $("git").onclick = () => {
     $("backup").hidden = !$("backup").hidden;
@@ -59,7 +67,11 @@
       port.onMessage.addListener((r) => {
         if (r.device) {
           $("ghMsg").textContent =
-            "在 GitHub 输入授权码 " + r.device + "，完成后返回此页。";
+            hmmText("enterTheCodeOnGithub") +
+            " " +
+            r.device +
+            " " +
+            hmmText("andReturnHereWhenFinished");
           chrome.tabs.create({ url: "https://github.com/login/device" });
           return;
         }
@@ -69,14 +81,14 @@
       });
       port.onDisconnect.addListener(() => {
         void chrome.runtime.lastError;
-        reject(Error("请安装或更新韩梅梅本机助手，并确认已安装 GitHub CLI。"));
+        reject(Error(hmmText("installOrUpdateTheHanmeimeiHelper")));
       });
       port.postMessage(payload);
     });
   }
   function portable(c) {
     const bad = () => {
-      throw Error("设置格式无效，请检查备份版本。");
+      throw Error(hmmText("invalidSettingsCheckTheBackupVersion"));
     };
     if (
       !c ||
@@ -134,14 +146,14 @@
     working = true;
     enabled();
     try {
-      $("ghMsg").textContent = "正在连接 GitHub…";
+      $("ghMsg").textContent = hmmText("connectingToGithub");
       if (action === "ghConnect") {
         owner = "";
         owner = (await helper({ action })).owner;
-        $("ghMsg").textContent = "已连接。尚未上传任何内容。";
+        $("ghMsg").textContent = hmmText("connectedNothingHasBeenUploaded");
         return;
       }
-      if (!owner) throw Error("请先连接 GitHub。");
+      if (!owner) throw Error(hmmText("connectGithubFirst"));
       if (action === "ghPushConfig") {
         const settings = portable({
           ...(await ask("prefs")),
@@ -149,33 +161,41 @@
         });
         if (
           !confirm(
-            "将已保存的设置和 " +
+            hmmText("backUpSavedPreferencesAnd") +
+              " " +
               settings.hiddenHosts.length +
-              " 个禁用网站备份至 " +
+              " " +
+              hmmText("disabledSitesTo") +
+              " " +
               owner +
-              "/duidu-vocabulary 私有仓库的 settings.json？首次会建仓，历史版本保留。接口地址、密钥和账号不会上传。",
+              hmmText("duiduVocabularyPrivateInSettingsJson"),
           )
         )
-          return ($("ghMsg").textContent = "已取消");
+          return ($("ghMsg").textContent = hmmText("canceled"));
         const r = await helper({ action, owner, settings });
-        if (!r.saved) throw Error("请更新本机助手。");
-        $("ghMsg").textContent = "设置已备份到 GitHub。";
+        if (!r.saved) throw Error(hmmText("updateTheNativeHelper"));
+        $("ghMsg").textContent = hmmText("settingsBackedUpToGithub");
       } else if (action === "ghPullConfig") {
         const { profiles, hiddenHosts, ...rest } = portable(
           (await helper({ action, owner })).settings,
         );
         if (
           !confirm(
-            "从 @" +
+            hmmText("restoreFrom") +
               owner +
-              " 恢复设置？服务将切换至「" +
+              " " +
+              hmmText("switchTo") +
+              " " +
               providers[rest.service] +
-              "」，禁用网站列表将替换为 " +
+              " " +
+              hmmText("andReplaceTheDisabledListWith") +
+              " " +
               hiddenHosts.length +
-              " 项。本机密钥和接口地址不变。",
+              " " +
+              hmmText("sitesLocalKeysAndEndpointsWill"),
           )
         )
-          return ($("ghMsg").textContent = "已取消");
+          return ($("ghMsg").textContent = hmmText("canceled"));
         const current = await ask("prefs");
         for (const k of Object.keys(profiles))
           Object.assign(current.profiles[k], profiles[k]);
@@ -185,35 +205,48 @@
         location.reload();
       } else if (action === "ghPush") {
         const words = await getWords();
-        if (!words.length) throw Error("生词本为空，不会覆盖备份。");
+        if (!words.length)
+          throw Error(hmmText("yourVocabularyIsEmptyTheBackup"));
         if (
           !confirm(
-            "备份全部 " +
+            hmmText("backUp") +
+              " " +
               words.length +
-              " 条生词到 " +
+              " " +
+              hmmText("wordsTo") +
+              " " +
               owner +
-              "/duidu-vocabulary 私有仓库？首次将创建仓库，之后更新 words.json，历史版本保留。",
+              hmmText("duiduVocabularyPrivateThisCreatesThe"),
           )
         ) {
-          $("ghMsg").textContent = "已取消";
+          $("ghMsg").textContent = hmmText("canceled");
           return;
         }
-        $("ghMsg").textContent = "正在备份…";
+        $("ghMsg").textContent = hmmText("backingUp");
         const { count } = await helper({ action, owner, words });
-        $("ghMsg").textContent = "已备份 " + count + " 条生词。";
+        $("ghMsg").textContent =
+          hmmText("backedUp") + " " + count + " " + hmmText("words");
       } else {
         const { words } = await helper({ action, owner });
         if (
           !confirm(
-            "合并远端 " + words.length + " 条生词？同名单词保留本地版本。",
+            hmmText("merge") +
+              " " +
+              words.length +
+              " " +
+              hmmText("remoteWordsExistingLocalEntriesTake"),
           )
         ) {
-          $("ghMsg").textContent = "已取消";
+          $("ghMsg").textContent = hmmText("canceled");
           return;
         }
         const count = await ask("mergeWords", { words });
         $("ghMsg").textContent =
-          "已恢复 " + count + " 条新词，已有词条未改动。";
+          hmmText("restored") +
+          " " +
+          count +
+          " " +
+          hmmText("newWordsExistingEntriesAreUnchanged");
       }
     } catch (e) {
       $("ghMsg").textContent = e.message;
@@ -227,7 +260,7 @@
   if (sessionStorage.duiduRestored) {
     delete sessionStorage.duiduRestored;
     $("configBackup").open = true;
-    $("ghMsg").textContent = "设置已恢复，请核对本机接口和密钥。";
+    $("ghMsg").textContent = hmmText("settingsRestoredCheckYourLocalEndpoints");
     $("configBackup").scrollIntoView();
   }
   $("ghConnect").onclick = () => perform("ghConnect");

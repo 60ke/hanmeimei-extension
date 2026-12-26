@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,zipfile,subprocess,os,gzip,struct
+import re,json,zipfile,subprocess,os,gzip,struct
 root=Path("duidu")
 manifest=json.loads((root/"manifest.json").read_text())
 v=manifest["version"]
@@ -14,6 +14,15 @@ for f in root.glob("*.gz"):
 out=Path("dist")
 out.mkdir(exist_ok=True)
 files="book.js en-GB.tsv.gz en.tsv.gz page.js popup.html popup.js settings.html settings.js shared.js ui.css ui.js worker.js CMU-LICENSE.txt IPA-LICENSE.txt UK-IPA-GPL-3.txt UK-IPA-NOTICE.txt".split()+list(manifest["icons"].values())
+locales = [root / "_locales" / lang / "messages.json" for lang in ("en", "zh_CN")]
+keys = [set(json.loads(p.read_text())) for p in locales]
+assert keys[0] == keys[1], "Locale keys differ"
+for path in [*root.glob("*.html"), *root.glob("*.js"), root / "manifest.json"]:
+    source = path.read_text()
+    used = set(re.findall(r'__MSG_(\w+?)__', source))
+    used.update(re.findall(r'hmmText\(\s*"(\w+)"', source))
+    assert used <= keys[0], (path, used - keys[0])
+files.extend(str(p.relative_to(root)) for p in locales)
 for target in ["chrome","unpacked"]:
     m=manifest.copy()
     if target=="chrome": del m["key"]

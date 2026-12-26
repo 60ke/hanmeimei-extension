@@ -476,3 +476,20 @@ footer {
   cursor: progress;
   opacity: 0.6;
 }
+
+html:lang(en) body.pop {
+  width: 386px;
+}
+html:lang(en) .pop .picker {
+  width: 193px;
+}
+html:lang(en) .pop .actions .picker {
+  width: 158px;
+}
+html:lang(en) .book-tools button {
+  height: auto;
+  min-height: 38px;
+}
+small a {
+  margin-inline-start: 4px;
+}

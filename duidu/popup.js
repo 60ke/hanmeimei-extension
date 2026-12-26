@@ -23,7 +23,7 @@ $("book").onclick = () => chrome.tabs.create({ url: "settings.html#book" });
         tab.url,
       ));
   async function connect() {
-    if (restricted) throw Error("浏览器限制了此页面，请在普通网页中使用。");
+    if (restricted) throw Error(hmmText("thisPageIsRestrictedOpenA"));
     try {
       const r = await send("status");
       if (r) return r;
@@ -36,11 +36,11 @@ $("book").onclick = () => chrome.tabs.create({ url: "settings.html#book" });
       });
       return await send("status");
     } catch (e) {
-      console.warn("韩梅梅连接失败", e);
+      console.warn(hmmText("couldNotConnectToHanmeimei"), e);
       throw Error(
         /permission|cannot access/i.test(e.message)
-          ? "请允许韩梅梅访问此网站，然后重试。"
-          : "未能连接网页，请点击重试或刷新网页。",
+          ? hmmText("allowHanmeimeiAccessToThisSite")
+          : hmmText("couldNotConnectRetryOrRefresh"),
       );
     }
   }
@@ -56,32 +56,38 @@ $("book").onclick = () => chrome.tabs.create({ url: "settings.html#book" });
       if (cmd === "status" && working) return;
       const result = cmd === "status" ? ready : await send(cmd);
       if (!result || result.error)
-        throw Error(result?.error || "网页未响应，请重试。");
+        throw Error(result?.error || hmmText("pageNotRespondingTryAgain"));
       state = result;
       $("translate").disabled = $("read").disabled = false;
     } catch (e) {
       state = null;
       $("translate").disabled = $("read").disabled = !!restricted;
       $("controls").hidden = true;
-      $("translate").textContent = restricted ? "翻译网页" : "重新连接并翻译";
+      $("translate").textContent = restricted
+        ? hmmText("translatePage")
+        : hmmText("reconnectAndTranslate");
       statusMsg(e.message, true);
       return;
     } finally {
       if (cmd !== "status") working = false;
     }
-    $("translate").textContent = state.active ? "显示原文" : "翻译网页";
+    $("translate").textContent = state.active
+      ? hmmText("showOriginalLabel")
+      : hmmText("translatePage");
     $("controls").hidden = !(state.playing || state.waiting);
     $("pause").disabled = state.waiting;
-    $("pause").textContent = state.paused ? "继续" : "暂停";
+    $("pause").textContent = state.paused
+      ? hmmText("resume")
+      : hmmText("pause");
     statusMsg(
       state.failed ||
         state.localProgress ||
         (state.waiting
-          ? "正在准备译文…"
+          ? hmmText("preparingTranslation")
           : state.busy
-            ? "正在翻译…"
+            ? hmmText("translatingLabel")
             : state.active && !state.count
-              ? "没有需要翻译的段落"
+              ? hmmText("noTranslatableParagraphsFound")
               : ""),
       !!state.failed,
     );

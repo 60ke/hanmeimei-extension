@@ -1,0 +1,716 @@
+{
+  "extensionName": {
+    "message": "韩梅梅 · 网页翻译 | Hanmeimei"
+  },
+  "extensionDescription": {
+    "message": "中英双语对照阅读、划词翻译、英美音标与朗读、本地生词本。支持 Chrome 本地翻译及多种在线服务。"
+  },
+  "toolbarTitle": {
+    "message": "韩梅梅 · 网页翻译"
+  },
+  "hanmeimei": {
+    "message": "韩梅梅"
+  },
+  "vocabulary": {
+    "message": "生词本"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "autoDetect": {
+    "message": "自动检测"
+  },
+  "targetLanguage": {
+    "message": "目标语言"
+  },
+  "simplifiedChinese": {
+    "message": "简体中文"
+  },
+  "english": {
+    "message": "英语"
+  },
+  "translationService": {
+    "message": "翻译服务"
+  },
+  "signInWithChatgpt": {
+    "message": "ChatGPT 登录与授权 ↗"
+  },
+  "translatePage": {
+    "message": "翻译网页"
+  },
+  "readAloud": {
+    "message": "朗读全文"
+  },
+  "readAloudLabel": {
+    "message": "朗读内容"
+  },
+  "translation": {
+    "message": "译文"
+  },
+  "original": {
+    "message": "原文"
+  },
+  "alternateBoth": {
+    "message": "双语交替"
+  },
+  "pause": {
+    "message": "暂停"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "hanmeimeiSettingsAndVocabulary": {
+    "message": "韩梅梅 · 设置与生词本"
+  },
+  "reading": {
+    "message": "阅读"
+  },
+  "translatePageShowOriginal": {
+    "message": "翻译网页 / 恢复原文"
+  },
+  "changeShortcutInBrowser": {
+    "message": "在浏览器中修改快捷键"
+  },
+  "keyboardShortcut": {
+    "message": "快捷键"
+  },
+  "floatingTranslationButton": {
+    "message": "网页悬浮翻译按钮"
+  },
+  "theButtonFoldsIntoTheRight": {
+    "message": "闲置时自动收至右侧边缘，点击切换双语和原文。"
+  },
+  "sitesWithTheButtonHidden": {
+    "message": "已禁用悬浮按钮的网站"
+  },
+  "showTranslationsOnSelection": {
+    "message": "划词自动弹出"
+  },
+  "whenOffSelectTextAndClick": {
+    "message": "关闭后，选中文字只显示韩梅梅图标，点击才翻译。"
+  },
+  "privacy": {
+    "message": "隐私"
+  },
+  "shareFeatureUsageCounts": {
+    "message": "分享功能使用统计"
+  },
+  "offByDefaultCloudflareCountsFeature": {
+    "message": "默认关闭。开启后通过 Cloudflare 统计功能使用次数，不发送网址、选中文字、译文或生词。可随时关闭。"
+  },
+  "privacyPolicy": {
+    "message": "隐私说明"
+  },
+  "speech": {
+    "message": "朗读"
+  },
+  "pageAndPhraseVoice": {
+    "message": "全文与短语语音"
+  },
+  "preferEdgeOnlineVoices": {
+    "message": "优先 Edge 在线语音"
+  },
+  "browserDefault": {
+    "message": "浏览器默认语音"
+  },
+  "englishVoice": {
+    "message": "英语音色"
+  },
+  "chineseVoice": {
+    "message": "中文音色"
+  },
+  "speed": {
+    "message": "语速"
+  },
+  "forIndividualWordsEdgeTtsUses": {
+    "message": "划词和生词本的英美发音使用 Edge TTS（美式 Jenny、英式 Sonia）。点击时仅将单词发送给微软。上方音色选项用于普通朗读。"
+  },
+  "provider": {
+    "message": "服务商"
+  },
+  "signInWithChatgptLabel": {
+    "message": "使用 ChatGPT 登录 ↗"
+  },
+  "cancelSignIn": {
+    "message": "取消授权"
+  },
+  "openATerminalInTheIncluded": {
+    "message": "在随附的 chatgpt-helper 目录中打开终端，依次运行"
+  },
+  "requiresNodeJs22OrLater": {
+    "message": "需要 Node.js 22 或更新版本。安装完成后再次点击登录。"
+  },
+  "signOut": {
+    "message": "退出授权"
+  },
+  "apiEndpoint": {
+    "message": "API 地址"
+  },
+  "azureRegion": {
+    "message": "Azure 区域"
+  },
+  "eGEastasia": {
+    "message": "如 eastasia"
+  },
+  "model": {
+    "message": "模型"
+  },
+  "enterTheModelName": {
+    "message": "填写模型名称"
+  },
+  "backUpSettingsToGithub": {
+    "message": "GitHub 设置备份"
+  },
+  "settingsAreSavedLocallyOnlineTranslation": {
+    "message": "设置更改自动保存到本机。使用在线翻译时，文字会发送给所选服务。英文音标在本机查询。生词和设置仅在确认备份后上传 GitHub，密钥留在本机。"
+  },
+  "testConnection": {
+    "message": "测试连接"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "clear": {
+    "message": "清除"
+  },
+  "exportCsv": {
+    "message": "导出 CSV"
+  },
+  "exportJson": {
+    "message": "导出 JSON"
+  },
+  "githubBackup": {
+    "message": "GitHub 备份"
+  },
+  "connectGithub": {
+    "message": "连接 GitHub"
+  },
+  "afterConfirmationOnlyWordsPhoneticsAnd": {
+    "message": "仅在确认后备份单词、音标和释义到自己的私有仓库 duidu-vocabulary，不上传密钥或设置。"
+  },
+  "backUpNow": {
+    "message": "立即备份"
+  },
+  "mergeBackup": {
+    "message": "合并恢复"
+  },
+  "backUpReadingVoiceProviderAnd": {
+    "message": "同步已保存的阅读、朗读、翻译服务、模型名和禁用网站列表。密钥、接口地址和账号留在本机。"
+  },
+  "backUpSettings": {
+    "message": "备份设置"
+  },
+  "restoreSettings": {
+    "message": "恢复设置"
+  },
+  "searchWordsOrDefinitions": {
+    "message": "搜索单词或释义"
+  },
+  "useTheBookmarkOnASelection": {
+    "message": "点击划词卡片上的书签，收藏第一个单词。"
+  },
+  "noWordsToExport": {
+    "message": "没有可导出的词条。"
+  },
+  "wordPhoneticsDefinition": {
+    "message": "单词,音标,释义"
+  },
+  "hanmeimeiVocabulary": {
+    "message": "韩梅梅生词本-"
+  },
+  "exported": {
+    "message": "已导出全部"
+  },
+  "words": {
+    "message": "条生词。"
+  },
+  "reconnect": {
+    "message": "重新连接"
+  },
+  "enterTheCodeOnGithub": {
+    "message": "在 GitHub 输入授权码"
+  },
+  "andReturnHereWhenFinished": {
+    "message": "，完成后返回此页。"
+  },
+  "installOrUpdateTheHanmeimeiHelper": {
+    "message": "请安装或更新韩梅梅本机助手，并确认已安装 GitHub CLI。"
+  },
+  "invalidSettingsCheckTheBackupVersion": {
+    "message": "设置格式无效，请检查备份版本。"
+  },
+  "connectingToGithub": {
+    "message": "正在连接 GitHub…"
+  },
+  "connectedNothingHasBeenUploaded": {
+    "message": "已连接。尚未上传任何内容。"
+  },
+  "connectGithubFirst": {
+    "message": "请先连接 GitHub。"
+  },
+  "backUpSavedPreferencesAnd": {
+    "message": "将已保存的设置和"
+  },
+  "disabledSitesTo": {
+    "message": "个禁用网站备份至"
+  },
+  "duiduVocabularyPrivateInSettingsJson": {
+    "message": "/duidu-vocabulary 私有仓库的 settings.json？首次会建仓，历史版本保留。接口地址、密钥和账号不会上传。"
+  },
+  "canceled": {
+    "message": "已取消"
+  },
+  "updateTheNativeHelper": {
+    "message": "请更新本机助手。"
+  },
+  "settingsBackedUpToGithub": {
+    "message": "设置已备份到 GitHub。"
+  },
+  "restoreFrom": {
+    "message": "从 @"
+  },
+  "switchTo": {
+    "message": "恢复设置？服务将切换至「"
+  },
+  "andReplaceTheDisabledListWith": {
+    "message": "」，禁用网站列表将替换为"
+  },
+  "sitesLocalKeysAndEndpointsWill": {
+    "message": "项。本机密钥和接口地址不变。"
+  },
+  "yourVocabularyIsEmptyTheBackup": {
+    "message": "生词本为空，不会覆盖备份。"
+  },
+  "backUp": {
+    "message": "备份全部"
+  },
+  "wordsTo": {
+    "message": "条生词到"
+  },
+  "duiduVocabularyPrivateThisCreatesThe": {
+    "message": "/duidu-vocabulary 私有仓库？首次将创建仓库，之后更新 words.json，历史版本保留。"
+  },
+  "backingUp": {
+    "message": "正在备份…"
+  },
+  "backedUp": {
+    "message": "已备份"
+  },
+  "merge": {
+    "message": "合并远端"
+  },
+  "remoteWordsExistingLocalEntriesTake": {
+    "message": "条生词？同名单词保留本地版本。"
+  },
+  "restored": {
+    "message": "已恢复"
+  },
+  "newWordsExistingEntriesAreUnchanged": {
+    "message": "条新词，已有词条未改动。"
+  },
+  "settingsRestoredCheckYourLocalEndpoints": {
+    "message": "设置已恢复，请核对本机接口和密钥。"
+  },
+  "hideFloatingButton": {
+    "message": "隐藏悬浮按钮"
+  },
+  "floatingButtonVisibility": {
+    "message": "悬浮按钮显示范围"
+  },
+  "hideUntilReload": {
+    "message": "单次隐藏"
+  },
+  "hideOnThisSite": {
+    "message": "在此网站禁用"
+  },
+  "hideEverywhere": {
+    "message": "全局禁用"
+  },
+  "showOriginal": {
+    "message": "恢复原文"
+  },
+  "translatingClickToCancel": {
+    "message": "正在翻译，点击取消"
+  },
+  "hanmeimeiLabel": {
+    "message": "韩梅梅 ·"
+  },
+  "playbackFailedCheckYourSystemVoices": {
+    "message": "朗读失败，请检查系统语音或更换音色"
+  },
+  "copy": {
+    "message": "复制"
+  },
+  "copyFailedSelectTheTextAnd": {
+    "message": "无法复制，请选中文字手动复制。"
+  },
+  "vocabularyLabel": {
+    "message": "生词"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "pronunciation": {
+    "message": "发音"
+  },
+  "hanmeimeiTranslateSelection": {
+    "message": "韩梅梅 · 翻译选中文字"
+  },
+  "hanmeimeiSelection": {
+    "message": "韩梅梅划词翻译"
+  },
+  "translateToChinese": {
+    "message": "翻译为中文"
+  },
+  "translateToEnglish": {
+    "message": "翻译为英语"
+  },
+  "saveToVocabulary": {
+    "message": "加入生词本"
+  },
+  "removeFromVocabulary": {
+    "message": "移出生词本"
+  },
+  "us": {
+    "message": "美"
+  },
+  "uk": {
+    "message": "英"
+  },
+  "pronunciationLabel": {
+    "message": "式发音"
+  },
+  "translating": {
+    "message": "翻译中…"
+  },
+  "noIpaAvailable": {
+    "message": "暂无音标"
+  },
+  "noTranslatableParagraphsFound": {
+    "message": "没有需要翻译的段落"
+  },
+  "hanmeimeiWasUpdatedRefreshThisPage": {
+    "message": "韩梅梅已更新，请刷新此页后重试。"
+  },
+  "noReadableTextFound": {
+    "message": "没有可朗读的正文"
+  },
+  "thisPageIsRestrictedOpenA": {
+    "message": "浏览器限制了此页面，请在普通网页中使用。"
+  },
+  "couldNotConnectToHanmeimei": {
+    "message": "韩梅梅连接失败"
+  },
+  "allowHanmeimeiAccessToThisSite": {
+    "message": "请允许韩梅梅访问此网站，然后重试。"
+  },
+  "couldNotConnectRetryOrRefresh": {
+    "message": "未能连接网页，请点击重试或刷新网页。"
+  },
+  "pageNotRespondingTryAgain": {
+    "message": "网页未响应，请重试。"
+  },
+  "reconnectAndTranslate": {
+    "message": "重新连接并翻译"
+  },
+  "showOriginalLabel": {
+    "message": "显示原文"
+  },
+  "resume": {
+    "message": "继续"
+  },
+  "preparingTranslation": {
+    "message": "正在准备译文…"
+  },
+  "translatingLabel": {
+    "message": "正在翻译…"
+  },
+  "couldNotSaveTryChangingThis": {
+    "message": "自动保存失败，请重新修改此项。"
+  },
+  "unassigned": {
+    "message": "未分配"
+  },
+  "edit": {
+    "message": "· 修改"
+  },
+  "automatic": {
+    "message": "自动选择"
+  },
+  "leaveBlankForAutomaticSelection": {
+    "message": "留空自动选择"
+  },
+  "noLoginOrKeyNeededThe": {
+    "message": "免登录、免密钥。使用本机助手运行 Hy-MT2 1.8B，首次准备需从 Hugging Face 下载约 1.13 GB，之后可离线使用。"
+  },
+  "runAnOpenaiCompatibleHyMt2": {
+    "message": "需要本机运行 Hy-MT2 的 OpenAI 兼容服务。填写本机地址和实际模型名，不需要云端密钥。"
+  },
+  "enterATencentCloudTokenhubApi": {
+    "message": "使用腾讯云 TokenHub 的 API Key 和已开通的模型名称。费用取决于腾讯云账户，非免密服务。"
+  },
+  "noKeyNeededNetworkConditionsAnd": {
+    "message": "免密使用，网络或服务限流可能影响翻译。"
+  },
+  "translateLocallyInDesktopChromeDownload": {
+    "message": "在桌面版 Chrome 中本地翻译。首次使用请准备中英语言包，需要联网下载。网页文本不会转发给在线翻译服务。"
+  },
+  "noKeyNeededUpTo5": {
+    "message": "免密使用，每天 5,000 字符。适合单词和短文，文字将发送至 MyMemory。"
+  },
+  "noKeyRequiredByDefaultTries": {
+    "message": "默认免密使用。优先尝试 Edge 内置翻译，再尝试微软在线服务。也可填写 Azure Translator 密钥。"
+  },
+  "signInOnTheOfficialAuthorization": {
+    "message": "登录使用官方授权页，调用模型会消耗账号额度。"
+  },
+  "enterABaseUrlEndingIn": {
+    "message": "填写以 /v1 结尾的基础地址，或完整的 /chat/completions 地址。"
+  },
+  "enterABaseUrlEndingInLabel": {
+    "message": "填写以 /v1 结尾的基础地址，或完整的 /messages 地址。"
+  },
+  "prepareLanguagePacks": {
+    "message": "准备语言包"
+  },
+  "setUpAndTestModel": {
+    "message": "准备并测试模型"
+  },
+  "connectingToChatgpt": {
+    "message": "正在连接 ChatGPT…"
+  },
+  "completeSignInInYourBrowser": {
+    "message": "请在浏览器中完成授权…"
+  },
+  "checkingAuthorization": {
+    "message": "正在读取授权状态…"
+  },
+  "signedInWithModelAccess": {
+    "message": "已登录，模型调用已授权"
+  },
+  "signedInAuthorizeModelAccess": {
+    "message": "已登录，请授权使用模型"
+  },
+  "signedOut": {
+    "message": "未登录"
+  },
+  "noMatchingWords": {
+    "message": "没有匹配的词条"
+  },
+  "couldNotUpdatePhoneticsReopenVocabulary": {
+    "message": "音标补齐失败，请重新打开生词本重试。"
+  },
+  "restore": {
+    "message": "恢复"
+  },
+  "playbackFailedCheckYourSystemVoicesLabel": {
+    "message": "朗读失败，请检查系统语音。"
+  },
+  "downloadingTencentHy": {
+    "message": "正在下载腾讯 Hy 模型 ·"
+  },
+  "installOrUpdateTheHanmeimeiNative": {
+    "message": "请安装或更新韩梅梅本机助手。"
+  },
+  "setupCanceled": {
+    "message": "已取消准备"
+  },
+  "preparingChromeLanguagePacks": {
+    "message": "正在准备 Chrome 语言包…"
+  },
+  "testing": {
+    "message": "正在测试…"
+  },
+  "checkingTencentHy": {
+    "message": "正在检查腾讯 Hy 模型…"
+  },
+  "modelReadyTestingTranslation": {
+    "message": "模型已就绪，正在测试翻译…"
+  },
+  "tencentHyOfflineHello": {
+    "message": "腾讯 Hy 离线 · Hello →"
+  },
+  "localTranslationReadyHello": {
+    "message": "本地翻译已就绪 · Hello →"
+  },
+  "connected": {
+    "message": "连接成功 ·"
+  },
+  "microsoftTranslator": {
+    "message": "微软翻译"
+  },
+  "chromeOnDevice": {
+    "message": "Chrome 本地翻译"
+  },
+  "tencentHyOffline": {
+    "message": "腾讯 Hy 离线"
+  },
+  "tencentHunyuanApi": {
+    "message": "腾讯混元 API"
+  },
+  "localHyMt2": {
+    "message": "腾讯 Hy-MT2 本地"
+  },
+  "chatgptSignIn": {
+    "message": "ChatGPT 授权"
+  },
+  "openaiCompatible": {
+    "message": "OpenAI 兼容"
+  },
+  "claudeCompatible": {
+    "message": "Claude 兼容"
+  },
+  "extensionUpdatedRefreshThePage": {
+    "message": "扩展已更新，请刷新网页"
+  },
+  "edgeTtsPlaybackFailedTryAgain": {
+    "message": "Edge TTS 播放失败，请重试。"
+  },
+  "localTranslationRequiresHttps": {
+    "message": "本地翻译需要 HTTPS 网页。"
+  },
+  "useDesktopChromeWithBuiltIn": {
+    "message": "请在支持内置翻译的桌面版 Chrome 中使用此功能。"
+  },
+  "thisLanguagePairIsUnavailableCheck": {
+    "message": "Chrome 当前无法使用此语言对，请检查浏览器版本、策略和磁盘空间。"
+  },
+  "downloadingChromeLanguagePack": {
+    "message": "正在下载 Chrome 语言包 ·"
+  },
+  "downloadStalledCheckChromeComponentUpdates": {
+    "message": "语言包下载长时间无进度，请检查 Chrome 组件更新和网络后重试。"
+  },
+  "clickPrepareLanguagePacksInSettings": {
+    "message": "请在设置中点击「准备语言包」，或直接点击网页悬浮按钮以启用本地翻译。"
+  },
+  "localTranslationIsUnavailableCloseOther": {
+    "message": "Chrome 本地引擎或语言包暂不可用。请关闭其他本地翻译标签页，检查组件更新后重试。"
+  },
+  "select": {
+    "message": "请选择"
+  },
+  "couldNotSaveUsagePreferencesTry": {
+    "message": "未能保存统计偏好，请重试。"
+  },
+  "remove": {
+    "message": "移出"
+  },
+  "hanmeimeiWillRetryPhoneticsWhenYou": {
+    "message": "韩梅梅将在打开生词本时重试音标补齐"
+  },
+  "hanmeimeiTranslatePageShowOriginal": {
+    "message": "韩梅梅 · 翻译网页 / 恢复原文"
+  },
+  "hanmeimeiTranslateSelectionLabel": {
+    "message": "韩梅梅 · 翻译选中内容"
+  },
+  "hanmeimeiCouldNotConnectToThis": {
+    "message": "韩梅梅无法连接此网页"
+  },
+  "theShortcutCouldNotReachThis": {
+    "message": "韩梅梅快捷键无法连接当前网页"
+  },
+  "serviceReturned": {
+    "message": "服务返回"
+  },
+  "checkYourNetworkKeyOrQuota": {
+    "message": "，请检查网络、密钥或配额"
+  },
+  "onlyEnglishWordsAreSupported": {
+    "message": "仅支持英文单词发音。"
+  },
+  "updateTheHanmeimeiNativeHelperAnd": {
+    "message": "请安装新版韩梅梅本机助手，并运行 node edge.mjs。"
+  },
+  "signInAlreadyInProgressFinish": {
+    "message": "授权正在进行，请先完成或取消上一次登录。"
+  },
+  "connectionTimedOutCheckYourNetwork": {
+    "message": "连接超时，请检查网络和本机助手。"
+  },
+  "signInWindowClosedTrySigning": {
+    "message": "授权窗口已关闭，可重新登录。"
+  },
+  "authorizationCanceled": {
+    "message": "已取消授权"
+  },
+  "couldNotOpenTheAuthorizationPage": {
+    "message": "无法打开官方授权页，请检查浏览器权限。"
+  },
+  "nativeHelperNotDetectedFollowThe": {
+    "message": "未检测到本机助手，请按下方说明安装。"
+  },
+  "couldNotStartTheNativeHelper": {
+    "message": "本机助手启动失败，请检查 Node.js 和助手安装路径。"
+  },
+  "microsoftTranslatorReturnedNoValidTranslation": {
+    "message": "微软翻译未返回有效译文"
+  },
+  "dailyMymemoryAllowanceReached": {
+    "message": "MyMemory 今日免费额度已用完"
+  },
+  "mymemoryReturnedNoTranslation": {
+    "message": "MyMemory 暂未返回译文"
+  },
+  "useHttpsOrALocalEndpoint": {
+    "message": "接口地址需要 HTTPS 或本机地址"
+  },
+  "enterAnApiEndpointWithoutKeys": {
+    "message": "请填写不含密钥和参数的 API 地址"
+  },
+  "localTencentHyInferenceTimedOut": {
+    "message": "腾讯 Hy 本地推理超时。"
+  },
+  "installOrUpdateTheHanmeimeiHelperLabel": {
+    "message": "请安装或更新韩梅梅本机助手和 Hy 推理组件。"
+  },
+  "localHyMt2RequiresALocal": {
+    "message": "Hy-MT2 本地模式仅允许本机地址。"
+  },
+  "enterTheModelNameUsedBy": {
+    "message": "请填写本地服务中的模型名称。"
+  },
+  "couldNotReachHyMt2Check": {
+    "message": "无法连接本机 Hy-MT2，请检查本地模型服务和端口。"
+  },
+  "enterAModelNameAndApi": {
+    "message": "请先在设置中填写模型和 API Key"
+  },
+  "dictionaryUnavailable": {
+    "message": "词库不可用"
+  },
+  "notebookPreviewIsStillLoadingTry": {
+    "message": "Notebook 预览还未加载，请稍后重试。"
+  },
+  "invalidProviderSettings": {
+    "message": "无效服务设置"
+  },
+  "invalidSettings": {
+    "message": "无效设置"
+  },
+  "invalidVisibilityScope": {
+    "message": "无效的隐藏范围"
+  },
+  "providerChangedTranslateAgain": {
+    "message": "服务已更改，请重新翻译"
+  },
+  "chromeOnDeviceTranslationRunsOnly": {
+    "message": "Chrome 本地翻译只能在浏览器页面内运行，不会发送到在线服务。"
+  },
+  "noTranslationReceivedCheckTheApi": {
+    "message": "没有收到译文，请检查接口格式"
+  },
+  "actionUnavailable": {
+    "message": "无法执行"
+  },
+  "invalidBackupYourVocabularyWasNot": {
+    "message": "备份数据无效，未修改生词本。"
+  },
+  "networkErrorCheckYourTranslationService": {
+    "message": "网络连接失败，请检查翻译服务"
+  },
+  "uiLanguage": {
+    "message": "zh-CN"
+  }
+}
