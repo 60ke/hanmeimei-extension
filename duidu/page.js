@@ -119,46 +119,91 @@
       el(
         "style",
         `
-        button{position:absolute;right:9px;top:5px;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;padding:0;border:0;border-radius:23%;background:transparent;appearance:none;cursor:pointer;pointer-events:auto;transition:transform .22s ease,opacity .2s;touch-action:manipulation}
-        i{position:absolute;left:100%;top:0;width:12px;height:100%}
-        button.fold{transform:translateX(39px);opacity:.68}
-        button:hover,button:focus-visible{opacity:1;transform:none}
-        button:focus-visible{outline:3px solid #159e74;outline-offset:2px}
-        img{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 5px #002f2026)}
-        span{position:absolute;right:calc(100% + 9px);top:50%;transform:translateY(-50%);background:#103e31;color:white;border-radius:8px;padding:6px 10px;font:13px/1.5 system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .14s}
-        button:hover span,button:focus-visible span{opacity:1}
-        button[aria-pressed=true]::after{content:"";position:absolute;width:15px;height:15px;right:-3px;bottom:-3px;border-radius:50%;background:#007353;border:2px solid white}
-        button[aria-pressed=true]::before{content:"";position:absolute;z-index:1;right:2px;bottom:5px;width:7px;height:3px;border-left:2px solid white;border-bottom:2px solid white;transform:rotate(-45deg)}
-        .dismiss{right:3px;top:-9px;width:20px;height:20px;border-radius:50%;font:16px/18px Arial,sans-serif;background:#fff;color:#53645f;padding:0;box-shadow:0 1px 5px #172c2624;opacity:0;pointer-events:none}
-        button:not(.fold):first-of-type ~ .dismiss,.dismiss:focus-visible,.dismiss[aria-expanded=true]{opacity:1;pointer-events:auto}
-        .dismiss:hover{background:#e7f5ef;color:#005e45}
-        .hide-menu{position:absolute;right:62px;top:-64px;pointer-events:auto;background:white;border:1px solid #e7ede9;border-radius:13px;width:146px;padding:5px;box-shadow:0 5px 22px #0b281d25;box-sizing:border-box}
-        .hide-menu button{position:static;width:100%;height:35px;display:block;text-align:left;font:14px/1.5 system-ui,sans-serif;color:#253830;border:0;border-radius:8px;box-shadow:none;padding:0 11px}
-        .hide-menu button:hover,.hide-menu button:focus-visible{background:#ecf7f1;color:#00664b}
-        :host(:hover) .hide-menu:not([hidden]){visibility:visible}
-        button:has(~ .hide-menu:not([hidden])) span{opacity:0}
-        @media(max-height:200px){.hide-menu{top:-38px;max-height:80vh;overflow:auto}}
-        @media(prefers-reduced-motion:reduce){button,span{transition:none}}
-        @media print{button{display:none}}
+        :host{--surface:#fff;--ink:#22252b;--line:#151f321c;--key:#f1f3f6;--muted:#58616f;--shadow:0 3px 12px #1118271a,0 1px 3px #1118270a}
+        :host([data-dark]){--surface:#282b31;--ink:#f4f5f7;--line:#ffffff26;--key:#383c44;--muted:#dddfe5;--shadow:0 3px 14px #0005}
+        button{box-sizing:border-box;appearance:none;cursor:pointer;pointer-events:auto;touch-action:manipulation;color:var(--ink);font:normal 13px/1.4 system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);padding:0}
+        button:focus-visible{outline:2px solid #549bff;outline-offset:2px}
+        .toggle{position:absolute;right:6px;top:9px;display:flex;align-items:center;gap:9px;height:36px;padding:0 5px 0 13px;width:max-content;max-width:calc(100vw - 12px);white-space:nowrap;border-radius:18px;transition:opacity .16s,transform .18s;direction:ltr}
+        .toggle::before{content:"";position:absolute;left:100%;width:7px;top:0;bottom:0}
+        .toggle.fold{transform:translateX(18px);padding:0;height:24px;top:15px;border:0;opacity:.45;background:transparent;box-shadow:none}
+        .toggle.fold span,.toggle.fold kbd,kbd:empty{display:none}
+        span{overflow:hidden;text-overflow:ellipsis;font-weight:500}
+        kbd{font:500 11px/17px system-ui,sans-serif;padding:0 5px;border-radius:5px;background:var(--key);color:var(--muted);border:1px solid var(--line)}
+        img{display:block;width:24px;height:24px}
+        .toggle[aria-pressed=true]:not(.fold)::after{content:"";position:absolute;right:4px;bottom:4px;width:6px;height:6px;border-radius:50%;background:#398aff;border:1.5px solid var(--surface)}
+        .dismiss{position:absolute;right:4px;top:-8px;width:17px;height:17px;border-radius:50%;font:14px/14px Arial,sans-serif;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .14s}
+        .dismiss.ready,.dismiss:focus-visible,.dismiss[aria-expanded=true]{opacity:1;pointer-events:auto}
+        .dismiss:hover,.hide-menu button:hover,.hide-menu button:focus-visible{background:var(--key);color:var(--ink)}
+        .hide-menu{position:absolute;right:8px;bottom:66px;pointer-events:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;width:144px;padding:5px;box-shadow:var(--shadow);box-sizing:border-box;max-height:calc(55vh - 44px);overflow:auto}
+        .hide-menu button{width:100%;height:33px;display:block;text-align:left;background:transparent;border:0;border-radius:7px;box-shadow:none;padding:0 11px}
+        @media(prefers-reduced-motion:reduce){button.toggle,button.dismiss{transition:none}}
+        @media print{button,.hide-menu{display:none}}
       `,
         root,
       );
       const button = el("button", "", root);
       button.type = "button";
-      button.append(brandIcon());
-      el("i", "", button);
+      button.className = "toggle fold";
       const tip = el("span", "", button);
+      const key = el("kbd", "", button);
+      button.append(brandIcon());
+      let hoverTimer, dismissTimer;
+      function theme() {
+        // Sample the page beside the dock, including sites with their own theme.
+        const underneath = document.elementsFromPoint(
+          Math.max(0, document.documentElement.clientWidth - 24),
+          innerHeight * 0.55,
+        );
+        let dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        for (const node of underneath) {
+          if (node === host) continue;
+          const style = getComputedStyle(node);
+          const rgb = style.backgroundColor.match(/[\d.]+/g)?.map(Number);
+          if (rgb && (rgb[3] ?? 1) > 0.5) {
+            dark = rgb[0] * 0.299 + rgb[1] * 0.587 + rgb[2] * 0.114 < 140;
+            break;
+          }
+          if (style.colorScheme === "light" || style.colorScheme === "dark")
+            dark = style.colorScheme === "dark";
+        }
+        host.toggleAttribute("data-dark", dark);
+      }
       const show = () => {
+        clearTimeout(hoverTimer);
         clearTimeout(hideTimer);
-        button.classList.remove("fold");
+        if (!host.isConnected) return;
+        theme();
+        if (button.classList.contains("fold")) {
+          ask("dockShortcut")
+            .then((value) => {
+              key.textContent = value;
+            })
+            .catch(() => {
+              key.textContent = "";
+            });
+          button.classList.remove("fold");
+        }
+        if (!dismiss.classList.contains("ready")) {
+          clearTimeout(dismissTimer);
+          dismissTimer = setTimeout(() => dismiss.classList.add("ready"), 850);
+        }
       };
-      const fold = (ms = 1000) => {
+      const fold = (ms = 320) => {
+        clearTimeout(hoverTimer);
+        clearTimeout(dismissTimer);
         clearTimeout(hideTimer);
         hideTimer = setTimeout(() => {
-          if (menu.hidden) button.classList.add("fold");
+          if (!menu.hidden || root.querySelector(":focus-visible")) return;
+          button.classList.add("fold");
+          dismiss.classList.remove("ready");
         }, ms);
       };
-      button.onpointerenter = show;
+      button.onpointerenter = () => {
+        clearTimeout(hideTimer);
+        if (button.classList.contains("fold"))
+          hoverTimer = setTimeout(show, 200);
+        else show();
+      };
       button.onpointerleave = () => fold();
       button.onfocus = show;
       button.onblur = () => fold();
@@ -169,7 +214,7 @@
         metric("dock");
         if (preview()) forward("toggle");
         else toggle();
-        fold(1600);
+        if (!button.matches(":hover")) fold();
       };
       const dismiss = el("button", "×", root);
       dismiss.className = "dismiss";
@@ -250,7 +295,6 @@
       };
       document.documentElement.append(host);
       dock = { host, button, tip, closeMenu };
-      fold(2300);
     }
     const inFrame = preview();
     const enabled = inFrame ? remoteActive : active,

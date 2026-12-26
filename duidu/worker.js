@@ -611,6 +611,10 @@ async function handle(m, s) {
         if (notify) await broadcast();
       }));
   }
+  if (m.type === "dockShortcut") {
+    const commands = await chrome.commands.getAll();
+    return commands.find(({ name }) => name === "toggle-page")?.shortcut || "";
+  }
   if (m.type === "prefs") await writes.catch(() => {});
   const c = await prefs();
   if (m.type === "prefs") {
