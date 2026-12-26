@@ -10,6 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: python3 -B scripts/test_release_version.py
       - run: python3 scripts/package.py
       - uses: actions/upload-artifact@v4
         with:
@@ -17,21 +18,53 @@ jobs:
           path: dist/*.zip
   release:
     needs: package
-    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-latest
+    concurrency:
+      group: extension-release
+      cancel-in-progress: false
     permissions:
       contents: write
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare manifest version with published releases
+        id: version
+        run: python3 scripts/release_version.py
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/download-artifact@v4
+        if: steps.version.outputs.tag != ''
         with:
           name: packages
           path: dist
-      - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+      - name: Publish both ZIPs at the tested commit
+        id: publish
+        if: steps.version.outputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            refs="repos/$GITHUB_REPOSITORY/git"
+            existing=$(gh api "$refs/matching-refs/tags/$TAG" |
+              jq -r --arg ref "refs/tags/$TAG" '.[] | select(.ref == $ref) | .object.sha')
+            if [[ -z "$existing" ]]; then
+              gh api --method POST "$refs/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
+            elif [[ "$existing" != "$GITHUB_SHA" ]]; then
+              echo "::error::$TAG already exists on another commit. Use the recovery workflow."
+              exit 1
+            fi
+          fi
+          gh release create "$TAG" dist/*.zip --verify-tag --generate-notes
+          echo "published=true" >> "$GITHUB_OUTPUT"
   review:
     needs: release
-    if: vars.CWS_ENABLED == 'true'
+    if: needs.release.outputs.published == 'true' && vars.CWS_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: chrome-web-store
     steps:
